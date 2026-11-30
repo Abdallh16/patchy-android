@@ -1,4 +1,4 @@
-name: android-armv7
+name: android
 on:
   push:
     branches: [main]
@@ -12,45 +12,53 @@ env:
   NDK_VER: 26.1.10909125
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: armv7, kit: android_armv7, abi: armeabi-v7a }
+          - { name: x86_64, kit: android_x86_64, abi: x86_64 }
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch upstream Patchy (MIT) and patch
+      - name: Fetch upstream Patchy (MIT), OpenSSL for Android, and patch
         run: |
           set -e
+          mkdir -p logs
           git clone https://github.com/SethRobinson/Patchy.git up
           git -C up checkout $UPSTREAM_SHA
+          git clone --depth 1 https://github.com/KDAB/android_openssl.git ossl
+          echo "PATCHY_OPENSSL_LIBS=$PWD/ossl/ssl_3/${{ matrix.abi }}/libssl_3.so;$PWD/ossl/ssl_3/${{ matrix.abi }}/libcrypto_3.so" >> $GITHUB_ENV
+          ls ossl/ssl_3/${{ matrix.abi }}
           python3 scripts/patch_upstream.py up
-          mkdir -p logs
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - id: qtcache
         uses: actions/cache@v4
-        with: { path: '~/Qt', key: qt-6.8.3-armv7-v1 }
-      - name: Qt host and Android armv7
+        with: { path: '~/Qt', key: 'qt-6.8.3-${{ matrix.kit }}-v1' }
+      - name: Qt host and Android kit
         if: steps.qtcache.outputs.cache-hit != 'true'
         run: |
           set -e
           pip install aqtinstall
           aqt install-qt linux desktop $QT_VER linux_gcc_64 -O $HOME/Qt
-          aqt install-qt linux android $QT_VER android_armv7 -O $HOME/Qt
-          chmod +x $HOME/Qt/$QT_VER/*/bin/* $HOME/Qt/$QT_VER/*/libexec/* 2>/dev/null || true
+          aqt install-qt linux android $QT_VER ${{ matrix.kit }} -O $HOME/Qt
       - name: Qt perms
         run: |
           chmod +x $HOME/Qt/$QT_VER/*/bin/* $HOME/Qt/$QT_VER/*/libexec/* 2>/dev/null || true
-          ls $HOME/Qt/$QT_VER/android_armv7/lib/cmake | tr '\n' ' ' > logs/qtmods.txt || true
+          ls $HOME/Qt/$QT_VER/${{ matrix.kit }}/lib/cmake | tr '\n' ' ' > logs/qtmods.txt || true
       - name: Android NDK
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;$NDK_VER" "platforms;android-34" "build-tools;34.0.0" >/dev/null
       - uses: hendrikmuhs/ccache-action@v1.2
-        with: { key: armv7, max-size: 1500M }
+        with: { key: '${{ matrix.name }}', max-size: 1500M }
       - name: Configure
         run: |
           set +e
           export ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK_VER
-          cmake -S up -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=$HOME/Qt/$QT_VER/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake \
+          cmake -S up -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=$HOME/Qt/$QT_VER/${{ matrix.kit }}/lib/cmake/Qt6/qt.toolchain.cmake \
             -DCMAKE_BUILD_TYPE=Release \
             -DQT_HOST_PATH=$HOME/Qt/$QT_VER/gcc_64 \
             -DANDROID_SDK_ROOT=$ANDROID_HOME -DANDROID_NDK_ROOT=$ANDROID_NDK_ROOT \
@@ -66,7 +74,6 @@ jobs:
           cmake --build build --target apk -j4 2>&1 | tee logs/build.log | tail -n 5
           echo "build_rc=${PIPESTATUS[0]}" >> logs/status.txt
           grep -c "error:" logs/build.log >> logs/status.txt || true
-          find build -name '*.apk' >> logs/status.txt
       - id: kscache
         uses: actions/cache@v4
         with: { path: '~/ks', key: patchy-ks-v1 }
@@ -79,28 +86,64 @@ jobs:
           [ -f $HOME/ks/patchy.jks ] || keytool -genkeypair -keystore $HOME/ks/patchy.jks -storepass patchy-android -keypass patchy-android -alias patchy -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Patchy Android"
           src=$(find build/android-build -name 'android-build-release-unsigned.apk' | head -1)
           $BT/zipalign -f -p 4 "$src" /tmp/aligned.apk
-          $BT/apksigner sign --ks $HOME/ks/patchy.jks --ks-pass pass:patchy-android --key-pass pass:patchy-android --out Patchy-armv7.apk /tmp/aligned.apk
-          $BT/apksigner verify --print-certs Patchy-armv7.apk > logs/verify.txt 2>&1
-          $BT/aapt2 dump badging Patchy-armv7.apk > logs/badging.txt 2>&1
-          ls -l Patchy-armv7.apk >> logs/status.txt
-      - name: Publish logs to ci-log branch
+          $BT/apksigner sign --ks $HOME/ks/patchy.jks --ks-pass pass:patchy-android --key-pass pass:patchy-android --out Patchy-${{ matrix.name }}.apk /tmp/aligned.apk
+          $BT/apksigner verify --print-certs Patchy-${{ matrix.name }}.apk > logs/verify.txt 2>&1
+          $BT/aapt2 dump badging Patchy-${{ matrix.name }}.apk > logs/badging.txt 2>&1
+          unzip -l Patchy-${{ matrix.name }}.apk | grep -E "lib/|assets/" | awk '{print $1, $4}' > logs/apk_files.txt
+          ls -l Patchy-${{ matrix.name }}.apk >> logs/status.txt
+      - name: Publish logs to a log branch
         if: always()
         run: |
           set +e
-          mkdir -p /tmp/pub && cd /tmp/pub
-          cp $GITHUB_WORKSPACE/logs/status.txt $GITHUB_WORKSPACE/logs/qtmods.txt $GITHUB_WORKSPACE/logs/verify.txt $GITHUB_WORKSPACE/logs/badging.txt . 2>/dev/null
+          rm -rf /tmp/pub && mkdir -p /tmp/pub && cd /tmp/pub
+          for f in status qtmods verify badging apk_files; do cp $GITHUB_WORKSPACE/logs/$f.txt . 2>/dev/null; done
           tail -n 400 $GITHUB_WORKSPACE/logs/configure.log > configure_tail.txt 2>/dev/null
           grep -n -E "error|Error|FAILED|undefined reference|CMake Error" $GITHUB_WORKSPACE/logs/build.log | head -n 150 > build_errors.txt 2>/dev/null
           tail -n 150 $GITHUB_WORKSPACE/logs/build.log > build_tail.txt 2>/dev/null
-          git init -q . && git checkout -q -b ci-log
-          git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm "log $GITHUB_RUN_ID"
-          git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git ci-log
-      - name: Upload APK
+          git init -q . && git checkout -q -b ci-log-${{ matrix.name }}
+          git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm "log ${{ matrix.name }} $GITHUB_RUN_ID"
+          git push -f -q https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git ci-log-${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
         if: success()
+        with:
+          name: apk-${{ matrix.name }}
+          path: Patchy-${{ matrix.name }}.apk
+          retention-days: 7
+  smoke:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-x86_64 }
+      - name: Enable KVM
         run: |
-          apk=Patchy-armv7.apk
-          echo "apk=$apk"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash scripts/smoke.sh
+      - name: Publish smoke results
+        if: always()
+        run: |
+          set +e
+          cd smoke-out && git init -q . && git checkout -q -b ci-log-smoke
+          git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm "smoke $GITHUB_RUN_ID"
+          git push -f -q https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git ci-log-smoke
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk-armv7 }
+      - name: Publish APK
+        run: |
           gh release delete nightly -y --cleanup-tag -R ${{ github.repository }} || true
-          gh release create nightly "$apk" -R ${{ github.repository }} -t "armv7 build $GITHUB_RUN_NUMBER" -n "Patchy Android armv7, upstream $UPSTREAM_SHA"
+          gh release create nightly Patchy-armv7.apk -R ${{ github.repository }} -t "Patchy ARMv7 build $GITHUB_RUN_NUMBER" -n "Patchy Android armv7, upstream SethRobinson/Patchy $UPSTREAM_SHA (MIT)"
         env:
           GH_TOKEN: ${{ github.token }}
