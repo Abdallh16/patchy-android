@@ -53,6 +53,7 @@ c = "  QStringList arguments = app.arguments();\n"
 assert t.count(c) == 1, "main arguments anchor"
 t = t.replace(c, c + """#ifdef Q_OS_ANDROID
   {
+    QDir().mkpath(QStringLiteral("/sdcard/Android/data/org.qtproject.example.patchy/files"));
     QFile args_file(QStringLiteral("/sdcard/Android/data/org.qtproject.example.patchy/files/patchy-args.txt"));
     if (args_file.open(QIODevice::ReadOnly)) {
       for (const QString& line : QString::fromUtf8(args_file.readAll()).split(QLatin1Char('\\n'), Qt::SkipEmptyParts)) {
@@ -91,4 +92,11 @@ r3 = "    constexpr std::size_t kMaxCacheBytes = 96U * 1024U * 1024U;\n#else"
 assert t.count(r3) == 1, "style cache return anchor"
 t = t.replace(r3, "#ifdef Q_OS_ANDROID\n    constexpr std::size_t kMaxCacheBytes = 48U * 1024U * 1024U;\n#else\n    constexpr std::size_t kMaxCacheBytes = 96U * 1024U * 1024U;\n#endif\n#else")
 open(ic, "w", encoding="utf-8").write(t)
+
+# Android: default GUI scale 70% (the desktop widgets are too wide for a phone at 100%).
+t = open(mn, encoding="utf-8").read()
+g = "  const int percent = patchy::ui::stored_gui_scale_percent();\n  if (percent == 100) {\n    return;\n  }\n"
+assert t.count(g) == 1, "gui scale anchor"
+t = t.replace(g, "  const int percent = patchy::ui::stored_gui_scale_percent();\n#ifdef Q_OS_ANDROID\n  qputenv(\"QT_SCALE_FACTOR\", QByteArray::number(percent == 100 ? 0.7 : percent / 100.0));\n  return;\n#endif\n  if (percent == 100) {\n    return;\n  }\n", 1)
+open(mn, "w", encoding="utf-8").write(t)
 print("patched", p)
