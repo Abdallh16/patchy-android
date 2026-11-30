@@ -67,12 +67,28 @@ jobs:
           echo "build_rc=${PIPESTATUS[0]}" >> logs/status.txt
           grep -c "error:" logs/build.log >> logs/status.txt || true
           find build -name '*.apk' >> logs/status.txt
+      - id: kscache
+        uses: actions/cache@v4
+        with: { path: '~/ks', key: patchy-ks-v1 }
+      - name: Sign APK
+        if: success()
+        run: |
+          set +e
+          BT=$ANDROID_HOME/build-tools/34.0.0
+          mkdir -p $HOME/ks
+          [ -f $HOME/ks/patchy.jks ] || keytool -genkeypair -keystore $HOME/ks/patchy.jks -storepass patchy-android -keypass patchy-android -alias patchy -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Patchy Android"
+          src=$(find build/android-build -name 'android-build-release-unsigned.apk' | head -1)
+          $BT/zipalign -f -p 4 "$src" /tmp/aligned.apk
+          $BT/apksigner sign --ks $HOME/ks/patchy.jks --ks-pass pass:patchy-android --key-pass pass:patchy-android --out Patchy-armv7.apk /tmp/aligned.apk
+          $BT/apksigner verify --print-certs Patchy-armv7.apk > logs/verify.txt 2>&1
+          $BT/aapt2 dump badging Patchy-armv7.apk > logs/badging.txt 2>&1
+          ls -l Patchy-armv7.apk >> logs/status.txt
       - name: Publish logs to ci-log branch
         if: always()
         run: |
           set +e
           mkdir -p /tmp/pub && cd /tmp/pub
-          cp $GITHUB_WORKSPACE/logs/status.txt $GITHUB_WORKSPACE/logs/qtmods.txt . 2>/dev/null
+          cp $GITHUB_WORKSPACE/logs/status.txt $GITHUB_WORKSPACE/logs/qtmods.txt $GITHUB_WORKSPACE/logs/verify.txt $GITHUB_WORKSPACE/logs/badging.txt . 2>/dev/null
           tail -n 400 $GITHUB_WORKSPACE/logs/configure.log > configure_tail.txt 2>/dev/null
           grep -n -E "error|Error|FAILED|undefined reference|CMake Error" $GITHUB_WORKSPACE/logs/build.log | head -n 150 > build_errors.txt 2>/dev/null
           tail -n 150 $GITHUB_WORKSPACE/logs/build.log > build_tail.txt 2>/dev/null
@@ -82,7 +98,7 @@ jobs:
       - name: Upload APK
         if: success()
         run: |
-          apk=$(find build -name '*.apk' | head -1)
+          apk=Patchy-armv7.apk
           echo "apk=$apk"
           gh release delete nightly -y --cleanup-tag -R ${{ github.repository }} || true
           gh release create nightly "$apk" -R ${{ github.repository }} -t "armv7 build $GITHUB_RUN_NUMBER" -n "Patchy Android armv7, upstream $UPSTREAM_SHA"
