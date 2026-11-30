@@ -31,6 +31,7 @@ jobs:
           pip install aqtinstall
           aqt install-qt linux desktop $QT_VER linux_gcc_64 -O $HOME/Qt
           aqt install-qt linux android $QT_VER android_armv7 -O $HOME/Qt
+          chmod +x $HOME/Qt/$QT_VER/*/bin/* $HOME/Qt/$QT_VER/*/libexec/* 2>/dev/null || true
           ls $HOME/Qt/$QT_VER
           ls $HOME/Qt/$QT_VER/android_armv7/lib/cmake | grep -i -E "print|pdf|svg|qml|network" || true
       - name: Android NDK
@@ -43,7 +44,7 @@ jobs:
         run: |
           set +e
           export ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK_VER
-          $HOME/Qt/$QT_VER/android_armv7/bin/qt-cmake -S up -B build -G Ninja \
+          cmake -S up -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=$HOME/Qt/$QT_VER/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake \
             -DCMAKE_BUILD_TYPE=Release \
             -DQT_HOST_PATH=$HOME/Qt/$QT_VER/gcc_64 \
             -DANDROID_SDK_ROOT=$ANDROID_HOME -DANDROID_NDK_ROOT=$ANDROID_NDK_ROOT \
