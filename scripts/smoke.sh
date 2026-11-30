@@ -15,7 +15,7 @@ adb logcat -c
 adb shell am start -n "$ACT" >> $I 2>&1
 sleep 30
 adb exec-out screencap -p > smoke-out/shot1.png
-adb shell input tap 75 427
+adb shell input tap 80 380
 sleep 4
 adb exec-out screencap -p > smoke-out/shot1b_new_dialog.png
 echo "pid_after_launch=$(adb shell pidof $PKG)" >> $I
