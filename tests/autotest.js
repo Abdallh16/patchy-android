@@ -15,21 +15,31 @@ try {
   check("two extra layers", doc.layers.length === 3);
   l2.drawStrokes([{tool: "eraser", size: 40, points: [{x: 150, y: 350}, {x: 250, y: 350}]}]);
   console.log("eraser stroke drawn");
-  var n = doc.layers.length;
-  var u = doc.undo();
-  console.log("undo -> " + u);
-  var r = doc.redo();
-  console.log("redo -> " + r);
-  check("undo and redo return true", u === true && r === true);
-  check("layers still 3 after undo/redo", doc.layers.length === 3);
-  check("save png", doc.exportAs(D + "out.png"));
-  check("save jpg", doc.exportAs(D + "out.jpg"));
-  check("save psd", doc.saveAs(D + "out.psd"));
-  var d2 = app.open(D + "out.psd");
-  check("reopen psd keeps 3 layers", d2.layers.length === 3);
-  check("reopen psd size", d2.width === 640 && d2.height === 480);
+  check("save pre.psd (layers)", doc.saveAs(D + "pre.psd"));
+  check("export pre.png", doc.exportAs(D + "pre.png"));
+  setTimeout(function () {
+    try {
+    var n = doc.layers.length;
+    var u = doc.undo();
+    console.log("undo -> " + u);
+    var r = doc.redo();
+    console.log("redo -> " + r);
+    check("undo and redo return true", u === true && r === true);
+    check("layers still 3 after undo/redo", doc.layers.length === 3);
+    check("save png", doc.exportAs(D + "out.png"));
+    check("save jpg", doc.exportAs(D + "out.jpg"));
+    check("save psd", doc.saveAs(D + "out.psd"));
+    var d2 = app.open(D + "out.psd");
+    check("reopen psd keeps 3 layers", d2.layers.length === 3);
+    check("reopen psd size", d2.width === 640 && d2.height === 480);
+    } catch (e2) {
+      console.log("[FAIL] exception in timer: " + e2);
+      ok = false;
+    }
+    console.log(ok ? "AUTOTEST OK" : "AUTOTEST FAILED");
+  }, 300);
+  var pending = true;
 } catch (e) {
   console.log("[FAIL] exception: " + e);
   ok = false;
 }
-console.log(ok ? "AUTOTEST OK" : "AUTOTEST FAILED");
