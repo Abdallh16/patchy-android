@@ -30,6 +30,8 @@ rep("    if(NOT EMSCRIPTEN)\n      if(WIN32)\n        set(PATCHY_REQUIRED_QT_TLS
 rep("    if(NOT EMSCRIPTEN)\n      file(GLOB PATCHY_QT_PLUGIN_RUNTIME_INPUTS", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      file(GLOB PATCHY_QT_PLUGIN_RUNTIME_INPUTS")
 rep("    else()\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog.cpp)\n      target_link_libraries(patchy_ui PUBLIC Qt6::PrintSupport)\n    endif()",
     "    elseif(ANDROID)\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog_wasm.cpp src/ui/android_stubs.cpp src/ui/android_agent.cpp)\n    else()\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog.cpp)\n      target_link_libraries(patchy_ui PUBLIC Qt6::PrintSupport)\n    endif()")
+rep("    add_dependencies(patchy_lrelease patchy_check_translation_catalogs)\n    add_dependencies(patchy_translations patchy_check_translation_catalogs)",
+    "    if(NOT ANDROID)\n      add_dependencies(patchy_lrelease patchy_check_translation_catalogs)\n      add_dependencies(patchy_translations patchy_check_translation_catalogs)\n    endif()")
 open(p, "w", encoding="utf-8").write(s)
 import shutil, os
 for name in ("android_stubs.cpp", "android_agent.cpp"):
