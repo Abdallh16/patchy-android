@@ -1,0 +1,400 @@
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-NPR1mY/CMakeLists.txt:3 (project)
+
+
+-- Performing Test WEBP_HAVE_FLAG_MIPS32 - Failed
+-- Performing Test WEBP_HAVE_FLAG_MIPS32
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-OVmxfc/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-OVmxfc/CMakeLists.txt:3 (project)
+
+
+-- Performing Test WEBP_HAVE_FLAG_MIPS32 - Failed
+-- Performing Test WEBP_HAVE_FLAG_MIPS_DSP_R2
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-ZzeMhF/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-ZzeMhF/CMakeLists.txt:3 (project)
+
+
+-- Performing Test WEBP_HAVE_FLAG_MIPS_DSP_R2 - Failed
+-- Performing Test WEBP_HAVE_FLAG_MIPS_DSP_R2
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-py0P0e/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-py0P0e/CMakeLists.txt:3 (project)
+
+
+-- Performing Test WEBP_HAVE_FLAG_MIPS_DSP_R2 - Failed
+-- Performing Test HAS_COMPILE_FLAG
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-VGzJLz/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-VGzJLz/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAS_COMPILE_FLAG - Success
+-- Performing Test FLAG_-mno-dspr2
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-5eJcVF/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-5eJcVF/CMakeLists.txt:3 (project)
+
+
+-- Performing Test FLAG_-mno-dspr2 - Failed
+-- Performing Test WEBP_HAVE_FLAG_NEON
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-yNxl3I/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-yNxl3I/CMakeLists.txt:3 (project)
+
+
+-- Performing Test WEBP_HAVE_FLAG_NEON - Success
+-- Performing Test WEBP_HAVE_FLAG_MSA
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-ejVMRM/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-ejVMRM/CMakeLists.txt:3 (project)
+
+
+-- Performing Test WEBP_HAVE_FLAG_MSA - Failed
+-- Performing Test WEBP_HAVE_FLAG_MSA
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-L308Xg/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-L308Xg/CMakeLists.txt:3 (project)
+
+
+-- Performing Test WEBP_HAVE_FLAG_MSA - Failed
+-- Performing Test HAS_COMPILE_FLAG
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-UrqFNN/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-UrqFNN/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAS_COMPILE_FLAG - Success
+-- Performing Test FLAG_-mno-msa
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-3NEyPL/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-3NEyPL/CMakeLists.txt:3 (project)
+
+
+-- Performing Test FLAG_-mno-msa - Failed
+-- Performing Test HAVE_STDATOMIC
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-ygb5i6/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-ygb5i6/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAVE_STDATOMIC - Success
+-- Performing Test HAVE_EGL
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-UgSJBD/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-UgSJBD/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAVE_EGL - Success
+-- Found EGL: /usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include (found version "1.5")
+-- Performing Test HAVE_GLESv2
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-G7YgR0/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/26.1.10909125/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/Qt/6.8.3/android_armv7/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/patchy-android/patchy-android/build/CMakeFiles/CMakeScratch/TryCompile-G7YgR0/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAVE_GLESv2 - Success
+-- Found Python3: /usr/bin/python3.12 (found suitable version "3.12.3", minimum required is "3.8") found components: Interpreter
+-- Configuring 'patchy' for the following Android ABIs: armeabi-v7a (default)
+-- Found android platform plugin at: /home/runner/Qt/6.8.3/android_armv7/plugins/platforms/libplugins_platforms_qtforandroid_armeabi-v7a.so
+-- Configuring done (4.6s)
+-- Generating done (0.4s)
+-- Build files have been written to: /home/runner/work/patchy-android/patchy-android/build

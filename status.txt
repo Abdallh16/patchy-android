@@ -1,0 +1,6 @@
+configure_rc=0
+build_rc=0
+0
+build/android-build/build/outputs/apk/release/android-build-release-unsigned.apk
+build/android-build/patchy.apk
+-rw-r--r-- 1 runner runner 45455286 Nov 30 19:17 Patchy-armv7.apk
