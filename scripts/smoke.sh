@@ -32,7 +32,7 @@ for i in $(seq 1 40); do sleep 3; [ -z "$(adb shell pidof $PKG)" ] && break; don
 echo "autotest_loops=$i alive=$(adb shell pidof $PKG)" >> $I
 adb shell ls -l $D >> $I 2>&1
 adb pull $D/autotest.out smoke-out/autotest.out >> $I 2>&1
-for f in out.png out.jpg out.psd; do adb pull $D/$f smoke-out/$f >> $I 2>&1; done
+for f in pre.png pre.psd out.png out.jpg out.psd; do adb pull $D/$f smoke-out/$f >> $I 2>&1; done
 adb shell am force-stop $PKG
 # 3. open the saved PSD in the GUI
 printf -- "$D/out.psd\n" > /tmp/args.txt
