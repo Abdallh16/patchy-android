@@ -10,6 +10,10 @@ env:
   UPSTREAM_SHA: 96b96cd79665e174882fbd00db60fc64b4e35cea
   QT_VER: 6.8.3
   NDK_VER: 26.1.10909125
+concurrency:
+  group: patchy-android
+  cancel-in-progress: true
+
 jobs:
   build:
     strategy:
