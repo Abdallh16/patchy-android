@@ -1,0 +1,83 @@
+name: android-armv7
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  UPSTREAM_SHA: 96b96cd79665e174882fbd00db60fc64b4e35cea
+  QT_VER: 6.8.3
+  NDK_VER: 26.1.10909125
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch upstream Patchy (MIT) and patch
+        run: |
+          set -e
+          git clone https://github.com/SethRobinson/Patchy.git up
+          git -C up checkout $UPSTREAM_SHA
+          python3 scripts/patch_upstream.py up
+          mkdir -p logs
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Qt host and Android armv7
+        run: |
+          set -e
+          pip install aqtinstall
+          aqt install-qt linux desktop $QT_VER linux_gcc_64 -O $HOME/Qt
+          aqt install-qt linux android $QT_VER android_armv7 -O $HOME/Qt
+          ls $HOME/Qt/$QT_VER
+          ls $HOME/Qt/$QT_VER/android_armv7/lib/cmake | grep -i -E "print|pdf|svg|qml|network" || true
+      - name: Android NDK
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;$NDK_VER" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with: { key: armv7, max-size: 1500M }
+      - name: Configure
+        run: |
+          set +e
+          export ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK_VER
+          $HOME/Qt/$QT_VER/android_armv7/bin/qt-cmake -S up -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQT_HOST_PATH=$HOME/Qt/$QT_VER/gcc_64 \
+            -DANDROID_SDK_ROOT=$ANDROID_HOME -DANDROID_NDK_ROOT=$ANDROID_NDK_ROOT \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DPATCHY_BUILD_TESTS=OFF -DPATCHY_ENABLE_AI_SELECTION=OFF -DPATCHY_ENABLE_GMIC=OFF \
+            -DPATCHY_ENABLE_STRICT_WARNINGS=OFF -DPATCHY_USE_PCH=OFF 2>&1 | tee logs/configure.log
+          echo "configure_rc=${PIPESTATUS[0]}" >> logs/status.txt
+      - name: Build
+        run: |
+          set +e
+          export ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK_VER
+          cmake --build build --target apk -j4 2>&1 | tee logs/build.log | tail -n 5
+          echo "build_rc=${PIPESTATUS[0]}" >> logs/status.txt
+          grep -c "error:" logs/build.log >> logs/status.txt || true
+          find build -name '*.apk' >> logs/status.txt
+      - name: Publish logs to ci-log branch
+        if: always()
+        run: |
+          set +e
+          mkdir -p /tmp/pub && cd /tmp/pub
+          cp $GITHUB_WORKSPACE/logs/status.txt . 2>/dev/null
+          tail -n 400 $GITHUB_WORKSPACE/logs/configure.log > configure_tail.txt 2>/dev/null
+          grep -n -E "error|Error|FAILED|undefined reference|CMake Error" $GITHUB_WORKSPACE/logs/build.log | head -n 150 > build_errors.txt 2>/dev/null
+          tail -n 150 $GITHUB_WORKSPACE/logs/build.log > build_tail.txt 2>/dev/null
+          git init -q . && git checkout -q -b ci-log
+          git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm "log $GITHUB_RUN_ID"
+          git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git ci-log
+      - name: Upload APK
+        if: success()
+        run: |
+          apk=$(find build -name '*.apk' | head -1)
+          echo "apk=$apk"
+          gh release delete nightly -y --cleanup-tag -R ${{ github.repository }} || true
+          gh release create nightly "$apk" -R ${{ github.repository }} -t "armv7 build $GITHUB_RUN_NUMBER" -n "Patchy Android armv7, upstream $UPSTREAM_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
