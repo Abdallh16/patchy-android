@@ -1,5 +1,5 @@
 // Android on-device autotest: draw, eraser, layers, undo/redo, save/export, PSD round trip.
-var D = "/sdcard/Android/data/org.qtproject.example.patchy/files/";
+var D = "/data/data/org.qtproject.example.patchy/files/";
 var ok = true;
 function check(name, cond) { console.log((cond ? "[PASS] " : "[FAIL] ") + name); if (!cond) ok = false; }
 try {
