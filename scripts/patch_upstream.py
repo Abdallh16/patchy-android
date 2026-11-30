@@ -28,5 +28,7 @@ rep("    elseif(NOT EMSCRIPTEN)\n      # Windows and macOS still ship", "    els
 rep("    if(NOT EMSCRIPTEN)\n      install(TARGETS patchy\n        BUNDLE", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      install(TARGETS patchy\n        BUNDLE")
 rep("    if(NOT EMSCRIPTEN)\n      if(WIN32)\n        set(PATCHY_REQUIRED_QT_TLS_PLUGINS", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      if(WIN32)\n        set(PATCHY_REQUIRED_QT_TLS_PLUGINS")
 rep("    if(NOT EMSCRIPTEN)\n      file(GLOB PATCHY_QT_PLUGIN_RUNTIME_INPUTS", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      file(GLOB PATCHY_QT_PLUGIN_RUNTIME_INPUTS")
+rep("    else()\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog.cpp)\n      target_link_libraries(patchy_ui PUBLIC Qt6::PrintSupport)\n    endif()",
+    "    elseif(ANDROID)\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog_wasm.cpp)\n    else()\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog.cpp)\n      target_link_libraries(patchy_ui PUBLIC Qt6::PrintSupport)\n    endif()")
 open(p, "w", encoding="utf-8").write(s)
 print("patched", p)
