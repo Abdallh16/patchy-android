@@ -15,7 +15,7 @@ def rep(old, new, count=1):
 
 # Qt components: Android kit has no Test; keep PrintSupport optional via QUIET find.
 rep("set(PATCHY_QT_COMPONENTS Widgets Svg PrintSupport Network Qml LinguistTools Test)",
-    "if(ANDROID)\n      set(PATCHY_QT_COMPONENTS Widgets Svg Network Qml LinguistTools)\n    else()\n      set(PATCHY_QT_COMPONENTS Widgets Svg PrintSupport Network Qml LinguistTools Test)\n    endif()")
+    "if(ANDROID)\n      set(PATCHY_QT_COMPONENTS Widgets Svg Network Qml LinguistTools Test)\n    else()\n      set(PATCHY_QT_COMPONENTS Widgets Svg PrintSupport Network Qml LinguistTools Test)\n    endif()")
 # No Qt6Pdf / GEGL host / fontconfig / DBus on Android.
 rep("  if(NOT EMSCRIPTEN)\n    find_package(Qt6Pdf QUIET)", "  if(NOT EMSCRIPTEN AND NOT ANDROID)\n    find_package(Qt6Pdf QUIET)")
 rep("if(NOT EMSCRIPTEN)\n  add_executable(patchy-gegl-host", "if(NOT EMSCRIPTEN AND NOT ANDROID)\n  add_executable(patchy-gegl-host")
