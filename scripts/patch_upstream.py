@@ -65,4 +65,30 @@ t = t.replace(c, c + """#ifdef Q_OS_ANDROID
 if "#include <QFile>" not in t:
     t = t.replace("#include <QCommandLineParser>\n", "#include <QCommandLineParser>\n#include <QFile>\n", 1)
 open(mn, "w", encoding="utf-8").write(t)
+
+# Android memory budgets: reuse the wasm-sized caps, smaller still (low-RAM ARMv7 phones).
+mi = root + "/src/ui/memory_info.cpp"
+t = open(mi, encoding="utf-8").read()
+a1 = "#ifdef Q_OS_WASM\n  // Wasm linear memory never shrinks, so history is the main heap ratchet;"
+assert t.count(a1) == 1, "history budget anchor"
+t = t.replace(a1, "#if defined(Q_OS_WASM) || defined(Q_OS_ANDROID)\n  // Wasm linear memory never shrinks, so history is the main heap ratchet;")
+r1 = "  return 256U * 1024U * 1024U;\n#else"
+assert t.count(r1) == 1, "history return anchor"
+t = t.replace(r1, "#ifdef Q_OS_ANDROID\n  return 96U * 1024U * 1024U;\n#else\n  return 256U * 1024U * 1024U;\n#endif\n#else")
+a2 = "#ifdef Q_OS_WASM\n  // Same heap-ratchet rationale as the history budget"
+assert t.count(a2) == 1, "mask budget anchor"
+t = t.replace(a2, "#if defined(Q_OS_WASM) || defined(Q_OS_ANDROID)\n  // Same heap-ratchet rationale as the history budget")
+r2 = "  return 48U * 1024U * 1024U;\n#else"
+assert t.count(r2) == 1, "mask return anchor"
+t = t.replace(r2, "#ifdef Q_OS_ANDROID\n  return 24U * 1024U * 1024U;\n#else\n  return 48U * 1024U * 1024U;\n#endif\n#else")
+open(mi, "w", encoding="utf-8").write(t)
+ic = root + "/src/ui/image_document_io.cpp"
+t = open(ic, encoding="utf-8").read()
+a3 = "#ifdef Q_OS_WASM\n    // Wasm linear memory never shrinks, so a desktop-sized cache"
+assert t.count(a3) == 1, "style cache anchor"
+t = t.replace(a3, "#if defined(Q_OS_WASM) || defined(Q_OS_ANDROID)\n    // Wasm linear memory never shrinks, so a desktop-sized cache")
+r3 = "    constexpr std::size_t kMaxCacheBytes = 96U * 1024U * 1024U;\n#else"
+assert t.count(r3) == 1, "style cache return anchor"
+t = t.replace(r3, "#ifdef Q_OS_ANDROID\n    constexpr std::size_t kMaxCacheBytes = 48U * 1024U * 1024U;\n#else\n    constexpr std::size_t kMaxCacheBytes = 96U * 1024U * 1024U;\n#endif\n#else")
+open(ic, "w", encoding="utf-8").write(t)
 print("patched", p)
