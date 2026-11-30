@@ -23,7 +23,7 @@ rep("    if(NOT EMSCRIPTEN)\n      # GEGL filters", "    if(NOT EMSCRIPTEN AND N
 rep("if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN)", "if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN AND NOT ANDROID)", 0)
 # Android app: a shared library loaded by the Qt Java activity.
 rep("      add_executable(patchy WIN32 MACOSX_BUNDLE\n        src/app/main.cpp\n      )",
-    "      if(ANDROID)\n        qt_add_executable(patchy src/app/main.cpp)\n        if(DEFINED ENV{PATCHY_OPENSSL_LIBS})\n          set_property(TARGET patchy APPEND PROPERTY QT_ANDROID_EXTRA_LIBS $ENV{PATCHY_OPENSSL_LIBS})\n        endif()\n      else()\n        add_executable(patchy WIN32 MACOSX_BUNDLE\n          src/app/main.cpp\n        )\n      endif()")
+    "      if(ANDROID)\n        qt_add_executable(patchy src/app/main.cpp)\n        set_property(TARGET patchy PROPERTY QT_ANDROID_MIN_SDK_VERSION 24)\n        if(DEFINED ENV{PATCHY_OPENSSL_LIBS})\n          set_property(TARGET patchy APPEND PROPERTY QT_ANDROID_EXTRA_LIBS $ENV{PATCHY_OPENSSL_LIBS})\n        endif()\n      else()\n        add_executable(patchy WIN32 MACOSX_BUNDLE\n          src/app/main.cpp\n        )\n      endif()")
 rep("    elseif(NOT EMSCRIPTEN)\n      # Windows and macOS still ship", "    elseif(NOT EMSCRIPTEN AND NOT ANDROID)\n      # Windows and macOS still ship")
 rep("    if(NOT EMSCRIPTEN)\n      install(TARGETS patchy\n        BUNDLE", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      install(TARGETS patchy\n        BUNDLE")
 rep("    if(NOT EMSCRIPTEN)\n      if(WIN32)\n        set(PATCHY_REQUIRED_QT_TLS_PLUGINS", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      if(WIN32)\n        set(PATCHY_REQUIRED_QT_TLS_PLUGINS")
