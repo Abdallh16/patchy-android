@@ -25,15 +25,21 @@ jobs:
           mkdir -p logs
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
+      - id: qtcache
+        uses: actions/cache@v4
+        with: { path: '~/Qt', key: qt-6.8.3-armv7-v1 }
       - name: Qt host and Android armv7
+        if: steps.qtcache.outputs.cache-hit != 'true'
         run: |
           set -e
           pip install aqtinstall
           aqt install-qt linux desktop $QT_VER linux_gcc_64 -O $HOME/Qt
           aqt install-qt linux android $QT_VER android_armv7 -O $HOME/Qt
           chmod +x $HOME/Qt/$QT_VER/*/bin/* $HOME/Qt/$QT_VER/*/libexec/* 2>/dev/null || true
-          ls $HOME/Qt/$QT_VER
-          ls $HOME/Qt/$QT_VER/android_armv7/lib/cmake | grep -i -E "print|pdf|svg|qml|network" || true
+      - name: Qt perms
+        run: |
+          chmod +x $HOME/Qt/$QT_VER/*/bin/* $HOME/Qt/$QT_VER/*/libexec/* 2>/dev/null || true
+          ls $HOME/Qt/$QT_VER/android_armv7/lib/cmake | tr '\n' ' ' > logs/qtmods.txt || true
       - name: Android NDK
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
@@ -66,7 +72,7 @@ jobs:
         run: |
           set +e
           mkdir -p /tmp/pub && cd /tmp/pub
-          cp $GITHUB_WORKSPACE/logs/status.txt . 2>/dev/null
+          cp $GITHUB_WORKSPACE/logs/status.txt $GITHUB_WORKSPACE/logs/qtmods.txt . 2>/dev/null
           tail -n 400 $GITHUB_WORKSPACE/logs/configure.log > configure_tail.txt 2>/dev/null
           grep -n -E "error|Error|FAILED|undefined reference|CMake Error" $GITHUB_WORKSPACE/logs/build.log | head -n 150 > build_errors.txt 2>/dev/null
           tail -n 150 $GITHUB_WORKSPACE/logs/build.log > build_tail.txt 2>/dev/null
