@@ -45,4 +45,24 @@ b = "  connect(ai_setup_action, &QAction::triggered, this, [this] { open_ai_setu
 assert b in m, "menus ai_setup anchor"
 m = m.replace(b, b + "  auto* android_agent_action = help_menu->addAction(tr(\"AI &Agent (custom provider)...\"));\n  android_agent_action->setObjectName(QStringLiteral(\"helpAndroidAgentAction\"));\n  android_agent_action->setMenuRole(QAction::NoRole);\n  connect(android_agent_action, &QAction::triggered, this, [this] { patchy_android::open_agent_dialog(this); });\n", 1)
 open(mp, "w", encoding="utf-8").write(m)
+
+# Android: extra command line arguments from a file (intent extras are debug-only in Qt).
+mn = root + "/src/app/main.cpp"
+t = open(mn, encoding="utf-8").read()
+c = "  QStringList arguments = app.arguments();\n"
+assert t.count(c) == 1, "main arguments anchor"
+t = t.replace(c, c + """#ifdef Q_OS_ANDROID
+  {
+    QFile args_file(QStringLiteral("/sdcard/Android/data/org.qtproject.example.patchy/files/patchy-args.txt"));
+    if (args_file.open(QIODevice::ReadOnly)) {
+      for (const QString& line : QString::fromUtf8(args_file.readAll()).split(QLatin1Char('\\n'), Qt::SkipEmptyParts)) {
+        arguments << line.trimmed();
+      }
+    }
+  }
+#endif
+""", 1)
+if "#include <QFile>" not in t:
+    t = t.replace("#include <QCommandLineParser>\n", "#include <QCommandLineParser>\n#include <QFile>\n", 1)
+open(mn, "w", encoding="utf-8").write(t)
 print("patched", p)
