@@ -53,10 +53,7 @@ c = "  QStringList arguments = app.arguments();\n"
 assert t.count(c) == 1, "main arguments anchor"
 t = t.replace(c, c + """#ifdef Q_OS_ANDROID
   {
-    // Let Android create the app's external files dir (adb can then push into it).
-    QJniObject android_context = QNativeInterface::QAndroidApplication::context();
-    android_context.callObjectMethod("getExternalFilesDir", "(Ljava/lang/String;)Ljava/io/File;", static_cast<jstring>(nullptr));
-    QFile args_file(QStringLiteral("/sdcard/Android/data/org.qtproject.example.patchy/files/patchy-args.txt"));
+    QFile args_file(QStringLiteral("/data/data/org.qtproject.example.patchy/files/patchy-args.txt"));
     if (args_file.open(QIODevice::ReadOnly)) {
       for (const QString& line : QString::fromUtf8(args_file.readAll()).split(QLatin1Char('\\n'), Qt::SkipEmptyParts)) {
         arguments << line.trimmed();
