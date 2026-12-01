@@ -11,12 +11,15 @@ echo "pkg=$PKG" > $I
 adb install -r "$APK" >> $I 2>&1
 adb shell wm size 720x1480; adb shell wm density 320
 adb shell wm size >> $I 2>&1
+SZ=$(adb shell wm size | tail -1 | sed 's/.*: //' | tr -d '\r ')
+W=${SZ%x*}; H=${SZ#*x}
+echo "W=$W H=$H" >> $I
 adb logcat -c
 # 1. first launch (creates the app data dirs) and welcome screen
 adb shell am start -n "$ACT" >> $I 2>&1
 sleep 30
 adb exec-out screencap -p > smoke-out/shot1.png
-adb shell input tap 360 700
+adb shell input tap $((W*21/100)) $((H*645/1000))
 sleep 4
 adb exec-out screencap -p > smoke-out/shot1b_new_dialog.png
 echo "pid_after_launch=$(adb shell pidof $PKG)" >> $I
@@ -46,9 +49,8 @@ adb shell input swipe 200 500 420 800 600
 sleep 2
 adb exec-out screencap -p > smoke-out/shot2b_touch_draw.png
 # phone shell: bottom bar buttons (7 equal slots); y probes for the bar
-H=$(adb shell wm size | tail -1 | sed 's/.*x//' | tr -d '\r ')
 Y=$((H - 150))
-bar() { adb shell input tap $(( (2*$1+1) * 360 / 7 )) $Y; sleep 3; }
+bar() { adb shell input tap $(( (2*$1+1) * W / 14 )) $Y; sleep 3; }
 bar 0; adb exec-out screencap -p > smoke-out/shot4_tools_sheet.png
 adb shell input keyevent KEYCODE_BACK; sleep 2
 bar 1; adb exec-out screencap -p > smoke-out/shot5_options.png
