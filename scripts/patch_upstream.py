@@ -132,5 +132,11 @@ t = t.replace(a, """#ifdef Q_OS_ANDROID
 #endif
 """ + a, 1)
 open(ap, "w", encoding="utf-8").write(t)
+up = root + "/src/ui/update_checker.cpp"
+t = open(up, encoding="utf-8").read()
+a = "#if defined(Q_OS_WASM) || defined(PATCHY_STORE_BUILD)\n  return false;"
+assert t.count(a) == 1, "update_checks anchor"
+t = t.replace(a, "#if defined(Q_OS_WASM) || defined(PATCHY_STORE_BUILD) || defined(Q_OS_ANDROID)\n  return false;")
+open(up, "w", encoding="utf-8").write(t)
 print("touch patches ok")
 print("patched", p)
