@@ -9,13 +9,14 @@ D=/data/data/$PKG/files
 I=smoke-out/info.txt
 echo "pkg=$PKG" > $I
 adb install -r "$APK" >> $I 2>&1
+adb shell wm size 720x1480; adb shell wm density 320
 adb shell wm size >> $I 2>&1
 adb logcat -c
 # 1. first launch (creates the app data dirs) and welcome screen
 adb shell am start -n "$ACT" >> $I 2>&1
 sleep 30
 adb exec-out screencap -p > smoke-out/shot1.png
-adb shell input tap 80 380
+adb shell input tap 360 700
 sleep 4
 adb exec-out screencap -p > smoke-out/shot1b_new_dialog.png
 echo "pid_after_launch=$(adb shell pidof $PKG)" >> $I
@@ -40,16 +41,30 @@ adb push /tmp/args.txt $D/patchy-args.txt >> $I 2>&1; adb shell chmod 666 $D/pat
 adb shell am start -n "$ACT" >> $I 2>&1
 sleep 35
 adb exec-out screencap -p > smoke-out/shot2_editor.png
-adb shell input swipe 45 420 105 330 600
-adb shell input swipe 45 330 105 420 600
+adb shell input swipe 200 500 420 800 600
 sleep 2
 adb exec-out screencap -p > smoke-out/shot2b_touch_draw.png
+# phone shell: bottom bar buttons (7 equal slots); y probes for the bar
+H=$(adb shell wm size | tail -1 | sed 's/.*x//' | tr -d '\r ')
+Y=$((H - 150))
+bar() { adb shell input tap $(( (2*$1+1) * 360 / 7 )) $Y; sleep 3; }
+bar 0; adb exec-out screencap -p > smoke-out/shot4_tools_sheet.png
+adb shell input keyevent KEYCODE_BACK; sleep 2
+bar 1; adb exec-out screencap -p > smoke-out/shot5_options.png
+bar 1
+bar 2; adb exec-out screencap -p > smoke-out/shot6_panels.png
+adb shell input keyevent KEYCODE_BACK; sleep 2
+bar 5; adb exec-out screencap -p > smoke-out/shot7_menu.png
+adb shell input keyevent KEYCODE_BACK; sleep 2
+# two-finger gesture probe on the emulator touch device (best effort)
+adb shell input swipe 200 500 420 800 600
+adb exec-out screencap -p > smoke-out/shot8_after_draw.png
 adb shell am force-stop $PKG
 # 4. in-app AI agent against a mock provider (scripted tool calls: script, get_state, undo, redo)
 python3 tests/mock_provider.py smoke-out/mock.log &
 MOCK=$!
 adb shell rm -f $D/patchy-args.txt
-printf -- "http://10.0.2.2:8099/v1\nDraw a red rectangle then undo and redo it.\n" > /tmp/agent.txt
+printf -- "http://10.0.2.2:8099/v1\nDraw a red rectangle then undo and redo it.\nhttp://10.0.2.2:8099/v1\n" > /tmp/agent.txt
 adb push /tmp/agent.txt $D/agent-test.txt >> $I 2>&1; adb shell chmod 666 $D/agent-test.txt; adb shell restorecon -R $D
 adb shell am start -n "$ACT" >> $I 2>&1
 for i in $(seq 1 30); do sleep 4; adb shell ls $D/agent-test.out >/dev/null 2>&1 && break; done
