@@ -186,8 +186,10 @@ void fit_dialog(QDialog* d) {
         hb->setDirection(QBoxLayout::TopToBottom);
       }
     }
+    d->setStyleSheet(d->styleSheet() + QStringLiteral(
+        "QDialog#patchyNewDocumentDialog QListWidget#newDocumentPresetList{min-width:1px;}"));
     for (auto* w : d->findChildren<QWidget*>()) {
-      if (w->objectName() == QLatin1String("newDocumentPresetList") || w->objectName() == QLatin1String("newDocumentListFrame")) { w->setMinimumWidth(1); }
+      if (w->objectName() == QLatin1String("newDocumentChipRow")) { w->hide(); }
     }
   }
   for (auto* lb : d->findChildren<QLabel*>()) {
