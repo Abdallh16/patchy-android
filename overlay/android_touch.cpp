@@ -49,6 +49,20 @@
 
 namespace patchy_android {
 
+void dump_dialog(QDialog* d) {
+  QFile f(QStringLiteral("/data/data/org.qtproject.example.patchy/files/layout-diag.txt"));
+  if (!f.open(QIODevice::Append | QIODevice::Text)) { return; }
+  QTextStream o(&f);
+  o << "== dialog " << d->objectName() << " size=" << d->width() << "x" << d->height() << "\n";
+  for (QWidget* w : d->findChildren<QWidget*>()) {
+    if (!w->isVisible()) { continue; }
+    const QPoint tl = w->mapTo(d, QPoint(0, 0));
+    if (tl.x() + w->width() > d->width() || w->minimumSizeHint().width() > d->width() - 20) {
+      o << w->metaObject()->className() << " '" << w->objectName() << "' x=" << tl.x() << " w=" << w->width() << " minHint=" << w->minimumSizeHint().width() << "\n";
+    }
+  }
+}
+
 void open_agent_dialog(QWidget* parent);
 
 namespace {
@@ -172,6 +186,12 @@ void fit_dialog(QDialog* d) {
         hb->setDirection(QBoxLayout::TopToBottom);
       }
     }
+    for (auto* w : d->findChildren<QWidget*>()) {
+      if (w->objectName() == QLatin1String("newDocumentPresetList") || w->objectName() == QLatin1String("newDocumentListFrame")) { w->setMinimumWidth(1); }
+    }
+  }
+  for (auto* lb : d->findChildren<QLabel*>()) {
+    if (lb->text().size() > 18 && lb->textFormat() != Qt::RichText) { lb->setWordWrap(true); }
   }
   QLayout* l = d->layout();
   if (l == nullptr) { return; }
@@ -544,6 +564,7 @@ class TouchFilter : public QObject {
               QPointer<QDialog> pd(d);
               d->setGeometry(r);
               QTimer::singleShot(0, d, [pd, r] { if (pd != nullptr) { pd->setGeometry(r); } });
+              QTimer::singleShot(1500, d, [pd] { if (pd != nullptr) { dump_dialog(pd); } });
             }
           }
         }
