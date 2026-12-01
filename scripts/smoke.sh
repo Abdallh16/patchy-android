@@ -32,14 +32,27 @@ for i in $(seq 1 40); do sleep 3; [ -z "$(adb shell pidof $PKG)" ] && break; don
 echo "autotest_loops=$i alive=$(adb shell pidof $PKG)" >> $I
 adb shell ls -l $D >> $I 2>&1
 adb pull $D/autotest.out smoke-out/autotest.out >> $I 2>&1
-for f in pre.png pre.psd out.png out.jpg out.psd; do adb pull $D/$f smoke-out/$f >> $I 2>&1; done
+for f in pre.png pre.jpg pre.psd; do adb pull $D/$f smoke-out/$f >> $I 2>&1; done
 adb shell am force-stop $PKG
 # 3. open the saved PSD in the GUI
-printf -- "$D/out.psd\n" > /tmp/args.txt
+printf -- "$D/pre.psd\n" > /tmp/args.txt
 adb push /tmp/args.txt $D/patchy-args.txt >> $I 2>&1; adb shell chmod 666 $D/patchy-args.txt; adb shell restorecon -R $D
 adb shell am start -n "$ACT" >> $I 2>&1
 sleep 35
 adb exec-out screencap -p > smoke-out/shot2_editor.png
+adb shell am force-stop $PKG
+# 4. in-app AI agent against a mock provider (scripted tool calls: script, get_state, undo, redo)
+python3 tests/mock_provider.py smoke-out/mock.log &
+MOCK=$!
+adb shell rm -f $D/patchy-args.txt
+printf -- "http://10.0.2.2:8099/v1\nDraw a red rectangle then undo and redo it.\n" > /tmp/agent.txt
+adb push /tmp/agent.txt $D/agent-test.txt >> $I 2>&1; adb shell chmod 666 $D/agent-test.txt; adb shell restorecon -R $D
+adb shell am start -n "$ACT" >> $I 2>&1
+for i in $(seq 1 30); do sleep 4; adb shell ls $D/agent-test.out >/dev/null 2>&1 && break; done
+sleep 3
+adb exec-out screencap -p > smoke-out/shot3_agent.png
+adb pull $D/agent-test.out smoke-out/agent-test.out >> $I 2>&1
+kill $MOCK
 adb shell am force-stop $PKG
 adb logcat -d > /tmp/logcat_full.txt
 grep -E "AndroidRuntime|FATAL|DEBUG|patchy|Patchy|libpatchy|qt\.|Qt|F libc" /tmp/logcat_full.txt | tail -n 300 > smoke-out/logcat.txt
