@@ -165,6 +165,14 @@ void fit_dialog(QDialog* d) {
   for (auto* f : d->findChildren<QFormLayout*>()) {
     if (f->rowWrapPolicy() == QFormLayout::DontWrapRows) { f->setRowWrapPolicy(QFormLayout::WrapLongRows); }
   }
+  if (name == QLatin1String("patchyNewDocumentDialog")) {
+    // preset list beside the settings is too wide for a phone: stack them
+    for (auto* hb : d->findChildren<QHBoxLayout*>()) {
+      if (hb->count() == 2 && hb->itemAt(0)->layout() != nullptr && hb->itemAt(1)->layout() != nullptr) {
+        hb->setDirection(QBoxLayout::TopToBottom);
+      }
+    }
+  }
   QLayout* l = d->layout();
   if (l == nullptr) { return; }
   const QSize need = l->totalMinimumSize().expandedTo(d->minimumSize());
