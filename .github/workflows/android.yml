@@ -52,6 +52,12 @@ jobs:
         run: |
           chmod +x $HOME/Qt/$QT_VER/*/bin/* $HOME/Qt/$QT_VER/*/libexec/* 2>/dev/null || true
           ls $HOME/Qt/$QT_VER/${{ matrix.kit }}/lib/cmake | tr '\n' ' ' > logs/qtmods.txt || true
+      - name: Android package (manifest, launcher icon, help assets)
+        run: |
+          set -e
+          pip install pillow
+          bash scripts/make_pkg.sh $HOME/Qt/$QT_VER/${{ matrix.kit }} up $PWD/pkg 2>&1 | tee logs/pkg.txt
+          echo "PATCHY_ANDROID_PKG=$PWD/pkg" >> $GITHUB_ENV
       - name: Android NDK
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
@@ -100,7 +106,7 @@ jobs:
         run: |
           set +e
           rm -rf /tmp/pub && mkdir -p /tmp/pub && cd /tmp/pub
-          for f in status qtmods verify badging apk_files; do cp $GITHUB_WORKSPACE/logs/$f.txt . 2>/dev/null; done
+          for f in status qtmods verify badging apk_files pkg; do cp $GITHUB_WORKSPACE/logs/$f.txt . 2>/dev/null; done
           tail -n 400 $GITHUB_WORKSPACE/logs/configure.log > configure_tail.txt 2>/dev/null
           grep -n -E "error|Error|FAILED|undefined reference|CMake Error" $GITHUB_WORKSPACE/logs/build.log | head -n 150 > build_errors.txt 2>/dev/null
           tail -n 150 $GITHUB_WORKSPACE/logs/build.log > build_tail.txt 2>/dev/null
@@ -147,7 +153,7 @@ jobs:
         with: { name: apk-armv7 }
       - name: Publish APK
         run: |
-          gh release delete nightly -y --cleanup-tag -R ${{ github.repository }} || true
-          gh release create nightly Patchy-armv7.apk -R ${{ github.repository }} -t "Patchy ARMv7 build $GITHUB_RUN_NUMBER" -n "Patchy Android armv7, upstream SethRobinson/Patchy $UPSTREAM_SHA (MIT)"
+          gh release delete v2-touch -y --cleanup-tag -R ${{ github.repository }} || true
+          gh release create v2-touch Patchy-armv7.apk -R ${{ github.repository }} -t "Patchy ARMv7 build $GITHUB_RUN_NUMBER" -n "Patchy Android armv7, upstream SethRobinson/Patchy $UPSTREAM_SHA (MIT)"
         env:
           GH_TOKEN: ${{ github.token }}
