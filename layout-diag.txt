@@ -1,0 +1,24 @@
+== 5000 window=356x684 minHint=1 screen=356 dpr=1.8
+QSplitter 'workspaceSplitter' w=356 minHint=374 min=1
+QTabWidget 'documentTabs' w=374 minHint=113 min=374
+QStackedWidget 'qt_tabwidget_stackedwidget' w=374 minHint=0 min=0
+QTabBar 'documentTabBar' w=374 minHint=109 min=0
+patchy::ui::StartPanel 'startPanel' w=374 minHint=374 min=1
+== 15000 window=356x684 minHint=1 screen=356 dpr=1.8
+QSplitter 'workspaceSplitter' w=356 minHint=374 min=1
+QTabWidget 'documentTabs' w=374 minHint=113 min=374
+QStackedWidget 'qt_tabwidget_stackedwidget' w=374 minHint=0 min=0
+QTabBar 'documentTabBar' w=374 minHint=109 min=0
+patchy::ui::StartPanel 'startPanel' w=374 minHint=374 min=1
+== dialog patchyNewDocumentDialog size=356x684
+QWidget 'touchDialogInner' x=0 w=340 minHint=337
+== 30000 window=356x684 minHint=1 screen=356 dpr=1.8
+QSplitter 'workspaceSplitter' w=356 minHint=374 min=1
+QTabWidget 'documentTabs' w=374 minHint=113 min=374
+QStackedWidget 'qt_tabwidget_stackedwidget' w=374 minHint=0 min=0
+QTabBar 'documentTabBar' w=374 minHint=109 min=0
+patchy::ui::StartPanel 'startPanel' w=374 minHint=374 min=1
+QWidget 'touchDialogInner' w=340 minHint=337 min=0
+== 5000 window=356x684 minHint=6 screen=356 dpr=1.8
+== 15000 window=356x684 minHint=6 screen=356 dpr=1.8
+== 30000 window=356x684 minHint=6 screen=356 dpr=1.8

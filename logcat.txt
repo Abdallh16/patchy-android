@@ -1,0 +1,162 @@
+12-01 11:35:55.607   435   509 V installd: DexInv: --- END '/data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk' (success) ---
+12-01 11:35:55.611   494   551 V BackupManagerService: [UserID:0] restoreAtInstall pkg=org.qtproject.example.patchy token=1 restoreSet=0
+12-01 11:35:55.769  1430  1430 I MediaProvider: Invalidating LocalCallingIdentity cache for package org.qtproject.example.patchy. Reason: package android.intent.action.PACKAGE_ADDED
+12-01 11:35:55.772  1479  1479 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 (has extras) }
+12-01 11:35:55.782   687   687 D AvrcpMediaPlayerList: Name of package changed: org.qtproject.example.patchy
+12-01 11:35:55.825  1139  3263 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-01 11:35:55.829  1139  2298 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-01 11:35:55.841  1366  3208 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-01 11:35:55.842  1366  2633 I FontsPackageChangeOp: Package org.qtproject.example.patchy has no metadata
+12-01 11:35:55.852  1366  3208 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://zDc3f2J5nKWpX5lyM0L_KEFqWmDtljMOvxZpNr6CHpfRUunL2N3s4xv99VDaaQlvMPzyOdVr2SvYjjfxrJ9nWA==@org.qtproject.example.patchy/ was not found. Marking affiliation data as stale...
+12-01 11:35:58.275   494  1794 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity} from uid 2000
+12-01 11:35:58.380   494   535 I ActivityManager: Start proc 4069:org.qtproject.example.patchy/u0a167 for pre-top-activity {org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity}
+12-01 11:35:58.597  4069  4069 W .example.patch: ClassLoaderContext parent mismatch.  (PCL[] | PCL[];PCL[/data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk*2207176843])
+12-01 11:35:58.597  4069  4069 W .example.patch: Found duplicate classes, falling back to extracting from APK : /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk
+12-01 11:35:58.597  4069  4069 W .example.patch: Found duplicated class when checking oat files: 'Landroid/support/v4/app/INotificationSideChannel$Default;' in /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk and /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk
+12-01 11:35:58.736  4069  4069 D Qt JAVA : Not in debug mode! It is not allowed to use extra arguments in non-debug mode.
+12-01 11:35:58.774  4069  4098 I QtCore  : Start
+12-01 11:35:58.956  4069  4098 I Qt      : qt started
+12-01 11:35:59.202  4069  4069 W Qt A11Y : Unable to initialize the accessibility delegate with a null layout
+12-01 11:35:59.625  4142  4188 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-01 11:35:59.701  4142  4216 E AwarenessRouterSyncMgr: 	at pqt.run(PG:13)
+12-01 11:36:00.644   494   533 D ArtManagerInternalImpl: /data/misc/iorapd/org.qtproject.example.patchy/1/org.qtproject.qt.android.bindings.QtActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-01 11:36:00.655   494   533 I ActivityTaskManager: Displayed org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity: +925ms
+12-01 11:36:00.931  4303  4324 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-01 11:36:03.129  4571  4571 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-01 11:36:03.369  4142  4548 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:04.682  4069  4896 D ProfileInstaller: Installing profile for org.qtproject.example.patchy
+12-01 11:36:04.688  4829  4867 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-01 11:36:04.924  4142  4548 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:06.231   494  1686 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-01 11:36:06.232   494   534 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-01 11:36:06.232   494   534 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-01 11:36:06.232   494   534 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-01 11:36:06.232   494   534 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-01 11:36:06.232   494   534 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.qtproject.example.patchy flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-01 11:36:06.955  5078  5120 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-01 11:36:06.992  5078  5137 E AwarenessRouterSyncMgr: 	at pqt.run(PG:13)
+12-01 11:36:09.792  5267  5295 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-01 11:36:10.403  5078  5352 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:12.383  5078  5352 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:15.692  5078  5352 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:21.147  5078  5352 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:28.626  5565  5565 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 11:36:28.633  5565  5565 I AndroidRuntime: Using default boot image
+12-01 11:36:28.633  5565  5565 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:36:28.790  5565  5565 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:36:28.809  5565  5565 D AndroidRuntime: Shutting down VM
+12-01 11:36:30.392  5078  5352 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:33.382   494  1786 I ActivityManager: Force stopping org.qtproject.example.patchy appid=10167 user=0: from pid 5593
+12-01 11:36:33.382   494  1786 I ActivityManager: Killing 4069:org.qtproject.example.patchy/u0a167 (adj 0): stop org.qtproject.example.patchy due to from pid 5593
+12-01 11:36:33.383   494  1786 W ActivityTaskManager: Force removing ActivityRecord{50061a7 u0 org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity t9 f}}: app died, no saved state
+12-01 11:36:33.394   494   588 W InputDispatcher: channel 'fe3592a org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-01 11:36:33.394   494   588 E InputDispatcher: channel 'fe3592a org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-01 11:36:33.406   494  1786 W InputDispatcher: Attempted to unregister already unregistered input channel 'fe3592a org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity (server)'
+12-01 11:36:37.856   494  1795 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity} from uid 0
+12-01 11:36:37.901   494   535 I ActivityManager: Start proc 5669:org.qtproject.example.patchy/u0a167 for pre-top-activity {org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity}
+12-01 11:36:37.935  5669  5669 W .example.patch: ClassLoaderContext parent mismatch.  (PCL[] | PCL[];PCL[/data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk*2207176843])
+12-01 11:36:37.935  5669  5669 W .example.patch: Found duplicate classes, falling back to extracting from APK : /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk
+12-01 11:36:37.935  5669  5669 W .example.patch: Found duplicated class when checking oat files: 'Landroid/support/v4/app/INotificationSideChannel$Default;' in /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk and /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk
+12-01 11:36:37.979  5669  5669 D Qt JAVA : Not in debug mode! It is not allowed to use extra arguments in non-debug mode.
+12-01 11:36:37.983  5669  5693 I QtCore  : Start
+12-01 11:36:38.009  5669  5693 I Qt      : qt started
+12-01 11:36:38.170  5669  5669 W Qt A11Y : Unable to initialize the accessibility delegate with a null layout
+12-01 11:36:38.171   494   533 D ArtManagerInternalImpl: /data/misc/iorapd/org.qtproject.example.patchy/1/org.qtproject.qt.android.bindings.QtActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-01 11:36:38.177   494   533 I ActivityTaskManager: Displayed org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity: +312ms
+12-01 11:36:39.692   350   350 E Layer   : [SurfaceView - org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity#0] No local sync point found
+12-01 11:36:39.972   494  1789 I WindowManager: WIN DEATH: Window{80a9269 u0 org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity}
+12-01 11:36:39.972   494  1789 W InputDispatcher: Attempted to unregister already unregistered input channel '80a9269 org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity (server)'
+12-01 11:36:39.973   494  1786 I ActivityManager: Process org.qtproject.example.patchy (pid 5669) has died: cch CRE 
+12-01 11:36:41.043   494  1786 I ActivityManager: Force stopping org.qtproject.example.patchy appid=10167 user=0: from pid 5725
+12-01 11:36:41.087   494  1786 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity} from uid 0
+12-01 11:36:41.129   494   535 I ActivityManager: Start proc 5743:org.qtproject.example.patchy/u0a167 for pre-top-activity {org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity}
+12-01 11:36:41.158  5743  5743 W .example.patch: ClassLoaderContext parent mismatch.  (PCL[] | PCL[];PCL[/data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk*2207176843])
+12-01 11:36:41.158  5743  5743 W .example.patch: Found duplicate classes, falling back to extracting from APK : /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk
+12-01 11:36:41.158  5743  5743 W .example.patch: Found duplicated class when checking oat files: 'Landroid/support/v4/app/INotificationSideChannel$Default;' in /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk and /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk
+12-01 11:36:41.204  5743  5743 D Qt JAVA : Not in debug mode! It is not allowed to use extra arguments in non-debug mode.
+12-01 11:36:41.206  5743  5767 I QtCore  : Start
+12-01 11:36:41.219  5743  5767 I Qt      : qt started
+12-01 11:36:41.388  5743  5743 W Qt A11Y : Unable to initialize the accessibility delegate with a null layout
+12-01 11:36:41.396   494   533 D ArtManagerInternalImpl: /data/misc/iorapd/org.qtproject.example.patchy/1/org.qtproject.qt.android.bindings.QtActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-01 11:36:41.398   494   533 I ActivityTaskManager: Displayed org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity: +301ms
+12-01 11:36:42.948   436  5666 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/org.qtproject.example.patchy/1/org.qtproject.qt.android.bindings.QtActivity/raw_traces/1796125002947457220.perfetto_trace.pb
+12-01 11:36:42.998  5797  5832 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-01 11:36:43.026  5797  5840 E AwarenessRouterSyncMgr: 	at pqt.run(PG:13)
+12-01 11:36:46.110   436  5739 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/org.qtproject.example.patchy/1/org.qtproject.qt.android.bindings.QtActivity/raw_traces/1796125006110139040.perfetto_trace.pb
+12-01 11:36:46.112  5797  5917 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:46.271  5743  5919 D ProfileInstaller: Skipping profile installation for org.qtproject.example.patchy
+12-01 11:36:47.538  5797  5917 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:50.883  5797  5917 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:36:56.213  5797  5917 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:37:08.587  5797  5917 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:37:16.331  6156  6156 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:16.332  6156  6156 I AndroidRuntime: Using default boot image
+12-01 11:37:16.332  6156  6156 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:16.386  6156  6156 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:16.995  6156  6156 D AndroidRuntime: Shutting down VM
+12-01 11:37:19.561  6214  6214 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:19.563  6214  6214 I AndroidRuntime: Using default boot image
+12-01 11:37:19.563  6214  6214 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:19.615  6214  6214 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:19.620  6214  6214 D AndroidRuntime: Shutting down VM
+12-01 11:37:23.188  6231  6231 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:23.190  6231  6231 I AndroidRuntime: Using default boot image
+12-01 11:37:23.190  6231  6231 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:23.243  6231  6231 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:23.249  6231  6231 D AndroidRuntime: Shutting down VM
+12-01 11:37:25.704  6246  6246 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:25.706  6246  6246 I AndroidRuntime: Using default boot image
+12-01 11:37:25.706  6246  6246 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:25.758  6246  6246 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:25.763  6246  6246 D AndroidRuntime: Shutting down VM
+12-01 11:37:29.328  6263  6263 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:29.329  6263  6263 I AndroidRuntime: Using default boot image
+12-01 11:37:29.329  6263  6263 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:29.382  6263  6263 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:29.387  6263  6263 D AndroidRuntime: Shutting down VM
+12-01 11:37:32.843  6276  6276 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:32.845  6276  6276 I AndroidRuntime: Using default boot image
+12-01 11:37:32.845  6276  6276 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:32.898  6276  6276 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:32.903  6276  6276 D AndroidRuntime: Shutting down VM
+12-01 11:37:36.482  6293  6293 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:36.483  6293  6293 I AndroidRuntime: Using default boot image
+12-01 11:37:36.483  6293  6293 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:36.536  6293  6293 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:36.543  6293  6293 D AndroidRuntime: Shutting down VM
+12-01 11:37:36.593  5797  5917 W YouTubeMusic: 	at pqt.run(PG:13)
+12-01 11:37:38.999  6308  6308 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:39.000  6308  6308 I AndroidRuntime: Using default boot image
+12-01 11:37:39.000  6308  6308 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:39.053  6308  6308 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:39.059  6308  6308 D AndroidRuntime: Shutting down VM
+12-01 11:37:42.632  6325  6325 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:42.633  6325  6325 I AndroidRuntime: Using default boot image
+12-01 11:37:42.633  6325  6325 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:42.686  6325  6325 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:42.689  6325  6325 D AndroidRuntime: Shutting down VM
+12-01 11:37:45.145  6338  6338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 11:37:45.146  6338  6338 I AndroidRuntime: Using default boot image
+12-01 11:37:45.146  6338  6338 I AndroidRuntime: Leaving lock profiling enabled
+12-01 11:37:45.199  6338  6338 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-01 11:37:45.809  6338  6338 D AndroidRuntime: Shutting down VM
+12-01 11:37:46.335   494  1162 I ActivityManager: Force stopping org.qtproject.example.patchy appid=10167 user=0: from pid 6357
+12-01 11:37:46.335   494  1162 I ActivityManager: Killing 5743:org.qtproject.example.patchy/u0a167 (adj 0): stop org.qtproject.example.patchy due to from pid 6357
+12-01 11:37:46.339   494  1162 W ActivityTaskManager: Force removing ActivityRecord{104ada4 u0 org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity t11 f}}: app died, no saved state
+12-01 11:37:46.484   494  1683 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity} from uid 0
+12-01 11:37:46.517   494   535 I ActivityManager: Start proc 6377:org.qtproject.example.patchy/u0a167 for pre-top-activity {org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity}
+12-01 11:37:46.541  6377  6377 W .example.patch: ClassLoaderContext parent mismatch.  (PCL[] | PCL[];PCL[/data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk*2207176843])
+12-01 11:37:46.542  6377  6377 W .example.patch: Found duplicate classes, falling back to extracting from APK : /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk
+12-01 11:37:46.542  6377  6377 W .example.patch: Found duplicated class when checking oat files: 'Landroid/support/v4/app/INotificationSideChannel$Default;' in /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk and /data/app/~~TbTkFop3hYoAF31ROtTapw==/org.qtproject.example.patchy-3cGYeMMtzg65_xDbLEzEVA==/base.apk
+12-01 11:37:46.586  6377  6377 D Qt JAVA : Not in debug mode! It is not allowed to use extra arguments in non-debug mode.
+12-01 11:37:46.588  6377  6400 I QtCore  : Start
+12-01 11:37:46.600  6377  6400 I Qt      : qt started
+12-01 11:37:46.755   494   533 D ArtManagerInternalImpl: /data/misc/iorapd/org.qtproject.example.patchy/1/org.qtproject.qt.android.bindings.QtActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-01 11:37:46.755  6377  6377 W Qt A11Y : Unable to initialize the accessibility delegate with a null layout
+12-01 11:37:46.757   494   533 I ActivityTaskManager: Displayed org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity: +269ms
+12-01 11:37:51.493   436  6373 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/org.qtproject.example.patchy/1/org.qtproject.qt.android.bindings.QtActivity/raw_traces/1796125071492996656.perfetto_trace.pb
+12-01 11:37:52.163  6377  6419 D ProfileInstaller: Skipping profile installation for org.qtproject.example.patchy
+12-01 11:37:56.096  6377  6400 I TetheringManager: registerTetheringEventCallback:org.qtproject.example.patchy
+12-01 11:38:05.710   494  1689 I ActivityManager: Force stopping org.qtproject.example.patchy appid=10167 user=0: from pid 6440
+12-01 11:38:05.710   494  1689 I ActivityManager: Killing 6377:org.qtproject.example.patchy/u0a167 (adj 0): stop org.qtproject.example.patchy due to from pid 6440
+12-01 11:38:05.715   494  1689 W ActivityTaskManager: Force removing ActivityRecord{3433e45 u0 org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity t12 f}}: app died, no saved state

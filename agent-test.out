@@ -1,0 +1,24 @@
+You: Draw a red rectangle then undo and redo it.
+
+[tool] get_state
+
+[tool] execute_script
+
+[tool] get_state
+
+[tool] undo
+
+[tool] get_state
+
+[tool] redo
+
+[tool] get_state
+
+[tool] get_help
+
+[tool] look
+
+Agent: Drew a red rectangle, undid and redid it, read the API help and looked at the canvas.
+
+
+AGENT DONE

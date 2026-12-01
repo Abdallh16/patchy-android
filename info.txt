@@ -1,0 +1,34 @@
+pkg=org.qtproject.example.patchy
+Performing Streamed Install
+Success
+Physical size: 320x640
+Override size: 640x1280
+W=640 H=1280
+Starting: Intent { cmp=org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity }
+pid_after_launch=4069
+restarting adbd as root
+tests/autotest.js: 1 file pushed, 0 skipped. 31.5 MB/s (1477 bytes in 0.000s)
+/tmp/args.txt: 1 file pushed, 0 skipped. 3.9 MB/s (146 bytes in 0.000s)
+Starting: Intent { cmp=org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity }
+autotest_loops=1 alive=
+total 164
+-rw-rw-rw- 1 root    root     1477 2026-12-01 11:34 autotest.js
+-rw------- 1 u0_a167 u0_a167   252 2026-12-01 11:36 autotest.out
+-rw------- 1 u0_a167 u0_a167  1148 2026-12-01 11:36 layout-diag.txt
+-rw-rw-rw- 1 root    root      146 2026-12-01 11:36 patchy-args.txt
+-rw------- 1 u0_a167 u0_a167 28522 2026-12-01 11:36 pre.jpg
+-rw------- 1 u0_a167 u0_a167  7786 2026-12-01 11:36 pre.png
+-rw------- 1 u0_a167 u0_a167 61314 2026-12-01 11:36 pre.psd
+-rw------- 1 u0_a167 u0_a167     8 2026-12-01 11:36 profileinstaller_profileWrittenFor_lastUpdateTime.dat
+drwx------ 2 u0_a167 u0_a167  4096 2026-12-01 11:36 scripts
+drwx------ 3 u0_a167 u0_a167  4096 2026-12-01 11:35 settings
+/data/data/org.qtproject.example.patchy/files/autotest.out: 1 file pulled, 0 skipped. 0.0 MB/s (252 bytes in 0.041s)
+/data/data/org.qtproject.example.patchy/files/pre.png: 1 file pulled, 0 skipped. 17.1 MB/s (7786 bytes in 0.000s)
+/data/data/org.qtproject.example.patchy/files/pre.jpg: 1 file pulled, 0 skipped. 0.7 MB/s (28522 bytes in 0.041s)
+/data/data/org.qtproject.example.patchy/files/pre.psd: 1 file pulled, 0 skipped. 69.4 MB/s (61314 bytes in 0.001s)
+/tmp/args.txt: 1 file pushed, 0 skipped. 1.4 MB/s (54 bytes in 0.000s)
+Starting: Intent { cmp=org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity }
+/data/data/org.qtproject.example.patchy/files/layout-diag.txt: 1 file pulled, 0 skipped. 0.0 MB/s (1306 bytes in 0.041s)
+/tmp/agent.txt: 1 file pushed, 0 skipped. 1.9 MB/s (92 bytes in 0.000s)
+Starting: Intent { cmp=org.qtproject.example.patchy/org.qtproject.qt.android.bindings.QtActivity }
+/data/data/org.qtproject.example.patchy/files/agent-test.out: 1 file pulled, 0 skipped. 0.0 MB/s (307 bytes in 0.041s)

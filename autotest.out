@@ -1,0 +1,12 @@
+[PASS] new document 640x480
+[PASS] add layer
+brush stroke drawn
+[PASS] three layers
+eraser stroke drawn
+[PASS] save pre.psd (layers)
+[PASS] export pre.png
+[PASS] export pre.jpg
+[PASS] reopen psd keeps 3 layers
+[PASS] reopen psd size
+AUTOTEST OK
+[done]
