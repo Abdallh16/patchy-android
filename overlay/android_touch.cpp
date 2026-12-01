@@ -217,6 +217,9 @@ class PhoneShell : public QObject {
   explicit PhoneShell(QMainWindow* mw) : QObject(mw), mw_(mw) {}
 
   void build() {
+    mw_->setMinimumSize(1, 1);
+    if (mw_->centralWidget() != nullptr) { mw_->centralWidget()->setMinimumWidth(1); }
+    if (QScreen* sc0 = QApplication::primaryScreen()) { mw_->setMaximumWidth(sc0->availableGeometry().width()); }
     tabs_ = mw_->findChild<QTabWidget*>(QStringLiteral("documentTabs"));
     splitter_ = mw_->findChild<QSplitter*>(QStringLiteral("workspaceSplitter"));
     column_ = mw_->findChild<QWidget*>(QStringLiteral("panelColumn"));
@@ -471,7 +474,7 @@ class PhoneShell : public QObject {
       }
     }
     for (int c = 0; c < 4; ++c) { grid->setColumnStretch(c, 1); }
-    dlg.resize(mw_->size());
+    if (QScreen* sc1 = QApplication::primaryScreen()) { dlg.resize(sc1->availableGeometry().size()); } else { dlg.resize(mw_->size()); }
     dlg.exec();
     if (open_colors) { show_colors(); }
   }
@@ -504,6 +507,10 @@ class TouchFilter : public QObject {
     switch (e->type()) {
       case QEvent::Polish: {
         if (auto* w = qobject_cast<QWidget*>(o)) {
+          const QString cn = QString::fromLatin1(w->metaObject()->className());
+          if (cn.endsWith(QLatin1String("StartPanel")) || w->objectName() == QLatin1String("workspaceSplitter")) {
+            w->setMinimumWidth(1);  // an explicit minimum overrides the layout hint, so the window never grows past the screen
+          }
           polish_widget(w);
           if (auto* d = qobject_cast<QDialog*>(w)) { fit_dialog(d); }
         }
@@ -522,7 +529,12 @@ class TouchFilter : public QObject {
         return false;
       case QEvent::KeyPress: {
         auto* ke = static_cast<QKeyEvent*>(e);
-        if (ke->key() == Qt::Key_Back) { return on_back(); }
+        if (ke->key() == Qt::Key_Back) { ke->accept(); return on_back(); }
+        return false;
+      }
+      case QEvent::KeyRelease: {
+        auto* ke = static_cast<QKeyEvent*>(e);
+        if (ke->key() == Qt::Key_Back) { ke->accept(); return true; }  // an unaccepted Back release would close the window
         return false;
       }
       default:
