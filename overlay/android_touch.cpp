@@ -64,7 +64,11 @@ bool wrap_in_scroll(QDialog* d, const QSize& avail) {
   auto* inner = new QWidget();
   inner->setObjectName(QStringLiteral("touchDialogInner"));
   QLayout* nl = nullptr;
-  QList<QLayoutItem*> moved;
+  QList<QWidget*> kids;
+  QList<bool> kid_hidden;
+  for (QObject* c : d->children()) {
+    if (auto* cw = qobject_cast<QWidget*>(c)) { kids.append(cw); kid_hidden.append(cw->isHidden()); }
+  }
   QDialogButtonBox* keep_box = nullptr;
   if (auto* box = qobject_cast<QBoxLayout*>(old)) {
     auto* nb = new QBoxLayout(box->direction(), inner);
@@ -136,7 +140,13 @@ bool wrap_in_scroll(QDialog* d, const QSize& avail) {
   } else {
     old->addWidget(sa);
   }
-  Q_UNUSED(keep_box);
+  // Items moved between layouts keep their old parent widget; reparent them into the scrolled page.
+  for (int i = 0; i < kids.size(); ++i) {
+    QWidget* cw = kids[i];
+    if (cw == keep_box || cw == sa || cw == inner) { continue; }
+    cw->setParent(inner);
+    if (!kid_hidden[i]) { cw->show(); }
+  }
   d->setMinimumSize(0, 0);
   d->setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
   d->resize(avail);
