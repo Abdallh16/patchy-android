@@ -40,6 +40,10 @@ adb push /tmp/args.txt $D/patchy-args.txt >> $I 2>&1; adb shell chmod 666 $D/pat
 adb shell am start -n "$ACT" >> $I 2>&1
 sleep 35
 adb exec-out screencap -p > smoke-out/shot2_editor.png
+adb shell input swipe 45 420 105 330 600
+adb shell input swipe 45 330 105 420 600
+sleep 2
+adb exec-out screencap -p > smoke-out/shot2b_touch_draw.png
 adb shell am force-stop $PKG
 # 4. in-app AI agent against a mock provider (scripted tool calls: script, get_state, undo, redo)
 python3 tests/mock_provider.py smoke-out/mock.log &
