@@ -6,6 +6,8 @@
 #include "ui/mcp_attachment.hpp"
 
 #include <QCheckBox>
+#include <QFile>
+#include <QTimer>
 #include <QMap>
 #include <functional>
 #include <QDialog>
@@ -88,6 +90,7 @@ class AgentDialog : public QDialog {
     }
     log(QStringLiteral("Set the provider URL (OpenAI-compatible, ending in /v1), your API key and the model name, then write a request."));
     resize(900, 1200);
+    start_autotest();
   }
 
  private:
@@ -106,8 +109,34 @@ class AgentDialog : public QDialog {
     settings.setValue(QStringLiteral("androidAgent/vision"), vision_->isChecked());
   }
 
+  // CI hook: if agent-test.txt exists (line 1 provider URL, line 2 prompt) the dialog runs one
+  // request against that provider and writes the transcript to agent-test.out.
+  void start_autotest() {
+    QFile f(QStringLiteral("/data/data/org.qtproject.example.patchy/files/agent-test.txt"));
+    if (!f.open(QIODevice::ReadOnly)) { return; }
+    const auto lines = QString::fromUtf8(f.readAll()).split(QLatin1Char('\n'));
+    if (lines.size() < 2) { return; }
+    autotest_out_ = QStringLiteral("/data/data/org.qtproject.example.patchy/files/agent-test.out");
+    base_url_->setText(lines[0].trimmed());
+    api_key_->setText(QStringLiteral("test-key"));
+    model_->setText(QStringLiteral("mock-model"));
+    const auto prompt = lines[1].trimmed();
+    QTimer::singleShot(1500, this, [this, prompt] { input_->setText(prompt); on_send(); });
+    QTimer::singleShot(90000, this, [this] { if (busy_) { stop(QStringLiteral("AUTOTEST TIMEOUT")); } });
+  }
+
+  void write_autotest_result() {
+    if (autotest_out_.isEmpty()) { return; }
+    QFile out(autotest_out_);
+    if (out.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+      out.write(transcript_->toPlainText().toUtf8());
+      out.write("\nAGENT DONE\n");
+    }
+  }
+
   void set_busy(bool busy) {
     busy_ = busy;
+    if (!busy) { QTimer::singleShot(0, this, [this] { write_autotest_result(); }); }
     send_->setEnabled(!busy);
     stop_->setEnabled(busy);
   }
@@ -312,6 +341,7 @@ class AgentDialog : public QDialog {
   QMap<int, QString> pending_calls_;
   std::function<void()> after_ready_;
   QString last_image_;
+  QString autotest_out_;
   int init_stage_{0};
   int next_id_{100};
   int rounds_{0};
