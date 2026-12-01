@@ -14,6 +14,8 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialog>
+#include <QFile>
+#include <QTextStream>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QGridLayout>
@@ -234,7 +236,9 @@ class PhoneShell : public QObject {
     mw_->addToolBar(Qt::BottomToolBarArea, bar);
     auto* holder = new QWidget();
     holder->setObjectName(QStringLiteral("androidBottomHolder"));
-    holder->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    holder->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+    holder->setAttribute(Qt::WA_StyledBackground, true);
+    holder->setStyleSheet(QStringLiteral("QWidget#androidBottomHolder{background:#161A21;}"));
     auto* h = new QHBoxLayout(holder);
     h->setContentsMargins(4, 3, 4, 3);
     h->setSpacing(2);
@@ -246,7 +250,7 @@ class PhoneShell : public QObject {
     menu_btn_ = make_button(h, tr_("Menu"), Glyph::Menu, false);
     ai_btn_ = make_button(h, tr_("AI"), Glyph::Sparkle, false);
     ai_btn_->setStyleSheet(QStringLiteral(
-        "QToolButton{border:none;color:#FFFFFF;font-size:10px;font-weight:600;border-radius:12px;"
+        "QToolButton{border:none;color:#FFFFFF;font-size:9px;font-weight:600;border-radius:12px;"
         "background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #6A5CFF,stop:1 #3A8DFF);}"
         "QToolButton:pressed{background:#3A62F0;}"));
     ai_btn_->setIcon(glyph_icon(Glyph::Sparkle, QColor(255, 255, 255)));
@@ -263,6 +267,9 @@ class PhoneShell : public QObject {
     bind_edit_action(undo_btn_, QStringLiteral("Undo"));
     bind_edit_action(redo_btn_, QStringLiteral("Redo"));
 
+    for (int ms : {5000, 15000, 30000}) {
+      QTimer::singleShot(ms, this, [this, ms] { dump_layout(QString::number(ms)); });
+    }
     // The tool button shows the current tool.
     if (QActionGroup* g = tool_group()) {
       connect(g, &QActionGroup::triggered, this, [this](QAction* a) { update_tool_icon(a); });
@@ -270,6 +277,22 @@ class PhoneShell : public QObject {
     }
   }
 
+  void dump_layout(const QString& tag) {
+    QFile f(QStringLiteral("/data/data/org.qtproject.example.patchy/files/layout-diag.txt"));
+    if (!f.open(QIODevice::Append | QIODevice::Text)) { return; }
+    QTextStream o(&f);
+    QScreen* sc = QApplication::primaryScreen();
+    o << "== " << tag << " window=" << mw_->width() << "x" << mw_->height() << " minHint=" << mw_->minimumSizeHint().width()
+      << " screen=" << (sc ? sc->availableGeometry().width() : -1) << " dpr=" << (sc ? sc->devicePixelRatio() : 0) << "\n";
+    const int limit = qMax(200, mw_->width() - 20);
+    for (QWidget* w : mw_->findChildren<QWidget*>()) {
+      if (!w->isVisible()) { continue; }
+      const int mh = w->minimumSizeHint().width();
+      if (mh > limit || w->width() > mw_->width() + 5) {
+        o << w->metaObject()->className() << " '" << w->objectName() << "' w=" << w->width() << " minHint=" << mh << " min=" << w->minimumWidth() << "\n";
+      }
+    }
+  }
   void go_back_to_canvas() { if (panels_mode_) { panels_btn_->setChecked(false); } }
   bool panels_mode() const { return panels_mode_; }
 
@@ -280,13 +303,14 @@ class PhoneShell : public QObject {
     auto* b = new QToolButton();
     b->setText(text);
     b->setIcon(glyph_icon(glyph));
-    b->setIconSize(QSize(26, 26));
+    b->setIconSize(QSize(24, 24));
     b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
     b->setCheckable(checkable);
     b->setMinimumHeight(54);
-    b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    b->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+    b->setMinimumWidth(0);
     b->setStyleSheet(QStringLiteral(
-        "QToolButton{border:none;color:#C9CED8;font-size:10px;border-radius:12px;background:transparent;}"
+        "QToolButton{border:none;color:#C9CED8;font-size:9px;border-radius:12px;background:transparent;}"
         "QToolButton:pressed{background:#2A3142;}"
         "QToolButton:checked{color:#9DB9FF;background:#1F2940;}"
         "QToolButton:disabled{color:#5E6573;}"));
