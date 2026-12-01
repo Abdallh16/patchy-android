@@ -149,6 +149,7 @@ bool wrap_in_scroll(QDialog* d, const QSize& avail) {
   }
   d->setMinimumSize(0, 0);
   d->setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+  d->setProperty("touchWrapped", true);
   d->resize(avail);
   return true;
 }
@@ -523,6 +524,20 @@ class TouchFilter : public QObject {
           }
           polish_widget(w);
           if (auto* d = qobject_cast<QDialog*>(w)) { fit_dialog(d); }
+        }
+        return false;
+      }
+      case QEvent::Show: {
+        if (auto* d = qobject_cast<QDialog*>(o)) {
+          if (d->property("touchWrapped").toBool() && d->isWindow()) {
+            QScreen* sc = d->screen() != nullptr ? d->screen() : QApplication::primaryScreen();
+            if (sc != nullptr) {
+              const QRect r = sc->availableGeometry();
+              QPointer<QDialog> pd(d);
+              d->setGeometry(r);
+              QTimer::singleShot(0, d, [pd, r] { if (pd != nullptr) { pd->setGeometry(r); } });
+            }
+          }
         }
         return false;
       }
