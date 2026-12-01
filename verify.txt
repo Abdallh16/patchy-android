@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=Patchy Android
+Signer #1 certificate SHA-256 digest: 01e86796fdf0885b54ee5ab421b2a8569c53670dfc9d403f7383769f76df31f8
+Signer #1 certificate SHA-1 digest: 5801d7d488b0c1c37584be1b7ae8ce2aacfd1e3e
+Signer #1 certificate MD5 digest: d099a5ee7d3ea956bad1e9878d452a5b

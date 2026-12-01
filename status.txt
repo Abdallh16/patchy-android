@@ -1,0 +1,4 @@
+configure_rc=0
+build_rc=0
+0
+-rw-r--r-- 1 runner runner 44564454 Dec  1 11:33 Patchy-armv7.apk
