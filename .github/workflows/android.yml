@@ -2,7 +2,7 @@ name: android
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', 'tests/**', 'scripts/smoke.sh', '.github/workflows/smoke.yml']
   workflow_dispatch:
 permissions:
   contents: write
