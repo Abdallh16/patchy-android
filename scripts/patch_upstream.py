@@ -96,7 +96,7 @@ open(ic, "w", encoding="utf-8").write(t)
 t = open(mn, encoding="utf-8").read()
 g = "  const int percent = patchy::ui::stored_gui_scale_percent();\n  if (percent == 100) {\n    return;\n  }\n"
 assert t.count(g) == 1, "gui scale anchor"
-t = t.replace(g, "  const int percent = patchy::ui::stored_gui_scale_percent();\n#ifdef Q_OS_ANDROID\n  double density = 2.0;\n  {\n    QJniObject res = QJniObject::callStaticObjectMethod(\"android/content/res/Resources\", \"getSystem\", \"()Landroid/content/res/Resources;\");\n    QJniObject dm = res.isValid() ? res.callObjectMethod(\"getDisplayMetrics\", \"()Landroid/util/DisplayMetrics;\") : QJniObject();\n    if (dm.isValid()) { density = dm.getField<jfloat>(\"density\"); }\n  }\n  qputenv(\"QT_SCALE_FACTOR\", QByteArray::number((density > 0.5 ? density * 0.9 : 1.8) * percent / 100.0));\n  return;\n#endif\n  if (percent == 100) {\n    return;\n  }\n", 1)
+t = t.replace(g, "  const int percent = patchy::ui::stored_gui_scale_percent();\n#ifdef Q_OS_ANDROID\n  qputenv(\"QT_SCALE_FACTOR\", QByteArray::number(percent / 100.0));\n  return;\n#endif\n  if (percent == 100) {\n    return;\n  }\n", 1)
 open(mn, "w", encoding="utf-8").write(t)
 
 # ---- touch UI round: includes, hooks, style metrics ----
