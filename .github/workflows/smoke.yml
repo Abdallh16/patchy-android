@@ -1,0 +1,44 @@
+name: smoke
+on:
+  push:
+    branches: [main]
+    paths: ['tests/**', 'scripts/smoke.sh', '.github/workflows/smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: patchy-smoke
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the x86_64 APK from the latest successful build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh run list -w android.yml -s success -L 1 --json databaseId -q '.[0].databaseId' -R ${{ github.repository }})
+          echo "using build run $id"
+          gh run download "$id" -n apk-x86_64 -R ${{ github.repository }}
+          ls -l
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash scripts/smoke.sh
+      - name: Publish smoke results
+        if: always()
+        run: |
+          set +e
+          cd smoke-out && git init -q . && git checkout -q -b ci-log-smoke
+          git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm "smoke $GITHUB_RUN_ID"
+          git push -f -q https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git ci-log-smoke
