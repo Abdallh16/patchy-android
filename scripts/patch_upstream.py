@@ -40,10 +40,10 @@ mp = root + "/src/ui/main_window_actions_menus.cpp"
 m = open(mp, encoding="utf-8").read()
 a = '#include "ui/main_window.hpp"\n'
 assert a in m, "menus include anchor"
-m = m.replace(a, a + "namespace patchy_android { void open_agent_dialog(QWidget* parent); }\n", 1)
+m = m.replace(a, a + "#include <QFile>\n#include <QTimer>\nnamespace patchy_android { void open_agent_dialog(QWidget* parent); }\n", 1)
 b = "  connect(ai_setup_action, &QAction::triggered, this, [this] { open_ai_setup_dialog(); });\n"
 assert b in m, "menus ai_setup anchor"
-m = m.replace(b, b + "  auto* android_agent_action = help_menu->addAction(tr(\"AI &Agent (custom provider)...\"));\n  android_agent_action->setObjectName(QStringLiteral(\"helpAndroidAgentAction\"));\n  android_agent_action->setMenuRole(QAction::NoRole);\n  connect(android_agent_action, &QAction::triggered, this, [this] { patchy_android::open_agent_dialog(this); });\n", 1)
+m = m.replace(b, b + "  auto* android_agent_action = help_menu->addAction(tr(\"AI &Agent (custom provider)...\"));\n  android_agent_action->setObjectName(QStringLiteral(\"helpAndroidAgentAction\"));\n  android_agent_action->setMenuRole(QAction::NoRole);\n  connect(android_agent_action, &QAction::triggered, this, [this] { patchy_android::open_agent_dialog(this); });\n  if (QFile::exists(QStringLiteral(\"/data/data/org.qtproject.example.patchy/files/agent-test.txt\"))) { QTimer::singleShot(8000, this, [this] { patchy_android::open_agent_dialog(this); }); }\n", 1)
 open(mp, "w", encoding="utf-8").write(m)
 
 # Android: extra command line arguments from a file (intent extras are debug-only in Qt).
