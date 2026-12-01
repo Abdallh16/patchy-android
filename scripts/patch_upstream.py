@@ -23,18 +23,18 @@ rep("    if(NOT EMSCRIPTEN)\n      # GEGL filters", "    if(NOT EMSCRIPTEN AND N
 rep("if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN)", "if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN AND NOT ANDROID)", 0)
 # Android app: a shared library loaded by the Qt Java activity.
 rep("      add_executable(patchy WIN32 MACOSX_BUNDLE\n        src/app/main.cpp\n      )",
-    "      if(ANDROID)\n        qt_add_executable(patchy src/app/main.cpp)\n        set_property(TARGET patchy PROPERTY QT_ANDROID_MIN_SDK_VERSION 24)\n        if(DEFINED ENV{PATCHY_OPENSSL_LIBS})\n          set_property(TARGET patchy APPEND PROPERTY QT_ANDROID_EXTRA_LIBS $ENV{PATCHY_OPENSSL_LIBS})\n        endif()\n      else()\n        add_executable(patchy WIN32 MACOSX_BUNDLE\n          src/app/main.cpp\n        )\n      endif()")
+    "      if(ANDROID)\n        qt_add_executable(patchy src/app/main.cpp)\n        set_property(TARGET patchy PROPERTY QT_ANDROID_MIN_SDK_VERSION 24)\n        if(DEFINED ENV{PATCHY_ANDROID_PKG})\n          set_property(TARGET patchy PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR $ENV{PATCHY_ANDROID_PKG})\n        endif()\n        if(DEFINED ENV{PATCHY_OPENSSL_LIBS})\n          set_property(TARGET patchy APPEND PROPERTY QT_ANDROID_EXTRA_LIBS $ENV{PATCHY_OPENSSL_LIBS})\n        endif()\n      else()\n        add_executable(patchy WIN32 MACOSX_BUNDLE\n          src/app/main.cpp\n        )\n      endif()")
 rep("    elseif(NOT EMSCRIPTEN)\n      # Windows and macOS still ship", "    elseif(NOT EMSCRIPTEN AND NOT ANDROID)\n      # Windows and macOS still ship")
 rep("    if(NOT EMSCRIPTEN)\n      install(TARGETS patchy\n        BUNDLE", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      install(TARGETS patchy\n        BUNDLE")
 rep("    if(NOT EMSCRIPTEN)\n      if(WIN32)\n        set(PATCHY_REQUIRED_QT_TLS_PLUGINS", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      if(WIN32)\n        set(PATCHY_REQUIRED_QT_TLS_PLUGINS")
 rep("    if(NOT EMSCRIPTEN)\n      file(GLOB PATCHY_QT_PLUGIN_RUNTIME_INPUTS", "    if(NOT EMSCRIPTEN AND NOT ANDROID)\n      file(GLOB PATCHY_QT_PLUGIN_RUNTIME_INPUTS")
 rep("    else()\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog.cpp)\n      target_link_libraries(patchy_ui PUBLIC Qt6::PrintSupport)\n    endif()",
-    "    elseif(ANDROID)\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog_wasm.cpp src/ui/android_stubs.cpp src/ui/android_agent.cpp)\n    else()\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog.cpp)\n      target_link_libraries(patchy_ui PUBLIC Qt6::PrintSupport)\n    endif()")
+    "    elseif(ANDROID)\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog_wasm.cpp src/ui/android_stubs.cpp src/ui/android_agent.cpp src/ui/android_touch.cpp)\n    else()\n      target_sources(patchy_ui PRIVATE src/ui/print_dialog.cpp)\n      target_link_libraries(patchy_ui PUBLIC Qt6::PrintSupport)\n    endif()")
 rep("    add_dependencies(patchy_lrelease patchy_check_translation_catalogs)\n    add_dependencies(patchy_translations patchy_check_translation_catalogs)",
     "    if(NOT ANDROID)\n      add_dependencies(patchy_lrelease patchy_check_translation_catalogs)\n      add_dependencies(patchy_translations patchy_check_translation_catalogs)\n    endif()")
 open(p, "w", encoding="utf-8").write(s)
 import shutil, os
-for name in ("android_stubs.cpp", "android_agent.cpp"):
+for name in ("android_stubs.cpp", "android_agent.cpp", "android_touch.cpp", "android_glyphs.hpp"):
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "overlay", name), root + "/src/ui/" + name)
 mp = root + "/src/ui/main_window_actions_menus.cpp"
 m = open(mp, encoding="utf-8").read()
@@ -62,7 +62,6 @@ t = t.replace(c, c + """#ifdef Q_OS_ANDROID
   }
 #endif
 """, 1)
-t = t.replace("#include <QApplication>\\n", "#include <QApplication>\\n#ifdef Q_OS_ANDROID\\n#include <QJniObject>\\n#endif\\n", 1)
 if "#include <QFile>" not in t:
     t = t.replace("#include <QCommandLineParser>\n", "#include <QCommandLineParser>\n#include <QFile>\n", 1)
 open(mn, "w", encoding="utf-8").write(t)
@@ -97,6 +96,41 @@ open(ic, "w", encoding="utf-8").write(t)
 t = open(mn, encoding="utf-8").read()
 g = "  const int percent = patchy::ui::stored_gui_scale_percent();\n  if (percent == 100) {\n    return;\n  }\n"
 assert t.count(g) == 1, "gui scale anchor"
-t = t.replace(g, "  const int percent = patchy::ui::stored_gui_scale_percent();\n#ifdef Q_OS_ANDROID\n  qputenv(\"QT_SCALE_FACTOR\", QByteArray::number(percent == 100 ? 0.7 : percent / 100.0));\n  return;\n#endif\n  if (percent == 100) {\n    return;\n  }\n", 1)
+t = t.replace(g, "  const int percent = patchy::ui::stored_gui_scale_percent();\n#ifdef Q_OS_ANDROID\n  double density = 2.0;\n  {\n    QJniObject res = QJniObject::callStaticObjectMethod(\"android/content/res/Resources\", \"getSystem\", \"()Landroid/content/res/Resources;\");\n    QJniObject dm = res.isValid() ? res.callObjectMethod(\"getDisplayMetrics\", \"()Landroid/util/DisplayMetrics;\") : QJniObject();\n    if (dm.isValid()) { density = dm.getField<jfloat>(\"density\"); }\n  }\n  qputenv(\"QT_SCALE_FACTOR\", QByteArray::number((density > 0.5 ? density * 0.9 : 1.8) * percent / 100.0));\n  return;\n#endif\n  if (percent == 100) {\n    return;\n  }\n", 1)
 open(mn, "w", encoding="utf-8").write(t)
+
+# ---- touch UI round: includes, hooks, style metrics ----
+t = open(mn, encoding="utf-8").read()
+a = '#include "ui/app_style.hpp"\n'
+assert t.count(a) == 1, "main app_style include"
+t = t.replace(a, a + "#ifdef Q_OS_ANDROID\n#include <QJniObject>\n#include <QMainWindow>\nnamespace patchy_android { void install_touch_app(); void install_phone_ui(QMainWindow* window); }\n#endif\n", 1)
+a = "  app.setStyle(new patchy::ui::AppStyle);\n"
+assert t.count(a) == 1, "main setStyle"
+t = t.replace(a, a + "#ifdef Q_OS_ANDROID\n  patchy_android::install_touch_app();\n#endif\n", 1)
+a = "  patchy::ui::MainWindow window;\n"
+assert t.count(a) == 1, "main window"
+t = t.replace(a, a + "#ifdef Q_OS_ANDROID\n  patchy_android::install_phone_ui(&window);\n#endif\n", 1)
+open(mn, "w", encoding="utf-8").write(t)
+
+ap = root + "/src/ui/app_style.cpp"
+t = open(ap, encoding="utf-8").read()
+a = "  return QProxyStyle::pixelMetric(metric, option, widget);\n}\n"
+assert t.count(a) == 1, "pixelMetric return"
+t = t.replace(a, """#ifdef Q_OS_ANDROID
+  switch (metric) {
+    case PM_ScrollBarExtent: return 22;
+    case PM_ScrollBarSliderMin: return 48;
+    case PM_SliderLength: return 28;
+    case PM_SliderThickness: return 32;
+    case PM_IndicatorWidth:
+    case PM_IndicatorHeight:
+    case PM_ExclusiveIndicatorWidth:
+    case PM_ExclusiveIndicatorHeight: return 24;
+    case PM_TabBarTabVSpace: return QProxyStyle::pixelMetric(metric, option, widget) + 14;
+    default: break;
+  }
+#endif
+""" + a, 1)
+open(ap, "w", encoding="utf-8").write(t)
+print("touch patches ok")
 print("patched", p)
