@@ -41,6 +41,7 @@ adb push /tmp/args.txt $D/patchy-args.txt >> $I 2>&1; adb shell chmod 666 $D/pat
 adb shell am start -n "$ACT" >> $I 2>&1
 sleep 35
 adb exec-out screencap -p > smoke-out/shot2_editor.png
+adb pull $D/layout-diag.txt smoke-out/layout-diag.txt >> $I 2>&1
 adb shell input swipe 200 500 420 800 600
 sleep 2
 adb exec-out screencap -p > smoke-out/shot2b_touch_draw.png
