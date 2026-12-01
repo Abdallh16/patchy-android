@@ -1,0 +1,1 @@
+822:[817/1426] Building C object CMakeFiles/patchy_libjpeg.dir/src/formats/libjpeg-turbo/src/jerror.c.o

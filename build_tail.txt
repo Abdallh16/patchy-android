@@ -1,0 +1,150 @@
+[1374/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/animation_preview_window.cpp.o
+[1375/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/splash_artwork.cpp.o
+[1376/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/legacy_plugin_folder.cpp.o
+[1377/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/splash_dialog.cpp.o
+[1378/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/tool_cursors.cpp.o
+[1379/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/selection_load_cursor.cpp.o
+[1380/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/single_instance.cpp.o
+[1381/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/host_resolve.cpp.o
+[1382/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/update_checker.cpp.o
+[1383/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/update_installer.cpp.o
+[1384/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/model_download_dialog.cpp.o
+[1385/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/watermark_model_download.cpp.o
+[1386/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/object_selection_model_download.cpp.o
+[1387/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/watermark_scan_report.cpp.o
+[1388/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/save_metadata_settings.cpp.o
+[1389/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/watermark_settings.cpp.o
+[1390/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/user_fonts.cpp.o
+[1391/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/window_effects.cpp.o
+[1392/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/first_window_gpu_warmup.cpp.o
+[1393/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/warp_text_dialog.cpp.o
+[1394/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/status_document_info.cpp.o
+[1395/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/gmic_display_text.cpp.o
+[1396/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/zoom_status_bar.cpp.o
+[1397/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/gmic_library.cpp.o
+[1398/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/print_dialog_wasm.cpp.o
+[1399/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/gmic_filter_library_dialog.cpp.o
+[1400/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/android_stubs.cpp.o
+[1401/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/gmic_parameter_panel.cpp.o
+[1402/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/android_agent.cpp.o
+[1403/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/pdf_import_stub.cpp.o
+[1404/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/android_touch.cpp.o
+[1405/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/main_window_gmic.cpp.o
+[1406/1426] Building CXX object CMakeFiles/patchy_ui.dir/patchy_ui_autogen/YPKJ5OE7LN/qrc_icons.cpp.o
+[1407/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/openai_images.cpp.o
+[1408/1426] Building CXX object CMakeFiles/patchy_ui.dir/patchy_ui_autogen/YPKJ5OE7LN/qrc_themes.cpp.o
+[1409/1426] Building CXX object CMakeFiles/patchy_ui.dir/patchy_ui_autogen/EJRQKI7XPS/qrc_theme_packages.cpp.o
+[1410/1426] Building CXX object CMakeFiles/patchy_ui.dir/patchy_ui_autogen/YPKJ5OE7LN/qrc_color_profiles.cpp.o
+[1411/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/main_window_openai_images.cpp.o
+[1412/1426] Building CXX object CMakeFiles/patchy_ui.dir/src/ui/openai_images_dialog.cpp.o
+[1413/1426] Building CXX object CMakeFiles/patchy_ui.dir/patchy_ui_autogen/YPKJ5OE7LN/qrc_shapes.cpp.o
+[1414/1426] Building CXX object CMakeFiles/patchy_ui.dir/patchy_ui_autogen/YPKJ5OE7LN/qrc_textures.cpp.o
+[1415/1426] Linking CXX static library libpatchy_ui.a
+[1416/1426] Automatic MOC for target patchy
+[1417/1426] Running AUTOMOC file extraction for target patchy
+[1418/1426] Running moc --collect-json for target patchy
+[1419/1426] Building CXX object CMakeFiles/patchy.dir/patchy_autogen/mocs_compilation.cpp.o
+[1420/1426] Building CXX object CMakeFiles/patchy.dir/src/app/mcp_stdio.cpp.o
+[1421/1426] Building CXX object CMakeFiles/patchy.dir/src/app/mcp_server.cpp.o
+[1422/1426] Building CXX object CMakeFiles/patchy.dir/src/app/main.cpp.o
+[1423/1426] Linking CXX shared module libpatchy_x86_64.so
+[1424/1426] Copying patchy binary to apk folder
+[1425/1426] Creating APK for patchy
+Generating Android Package
+  Input file: /home/runner/work/patchy-android/patchy-android/build/android-patchy-deployment-settings.json
+  Output directory: /home/runner/work/patchy-android/patchy-android/build/android-build/
+  Application binary: patchy
+  Android build platform: android-36-ext19
+  Install to device: No
+Skipping createRCC
+Downloading https://services.gradle.org/distributions/gradle-8.10-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.10!
+
+Here are the highlights of this release:
+ - Support for Java 23
+ - Faster configuration cache
+ - Better configuration cache reports
+
+For more details see https://docs.gradle.org/8.10/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
+
+This Android Gradle plugin (8.6.0) was tested up to compileSdk = 35.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compileSdk = 36.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compileSdk = 36 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=36
+to this project's gradle.properties.
+> Task :preBuild UP-TO-DATE
+> Task :preReleaseBuild UP-TO-DATE
+> Task :javaPreCompileRelease
+> Task :generateReleaseResValues
+> Task :checkReleaseAarMetadata
+> Task :mapReleaseSourceSetPaths
+> Task :generateReleaseResources
+> Task :packageReleaseResources
+> Task :mergeReleaseResources
+> Task :createReleaseCompatibleScreenManifests
+> Task :extractDeepLinksRelease
+> Task :parseReleaseLocalResources
+
+> Task :processReleaseMainManifest
+package="org.qtproject.example.patchy" found in source AndroidManifest.xml: /home/runner/work/patchy-android/patchy-android/build/android-build/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="org.qtproject.example.patchy" from the source AndroidManifest.xml: /home/runner/work/patchy-android/patchy-android/build/android-build/AndroidManifest.xml.
+
+> Task :processReleaseManifest
+> Task :extractProguardFiles
+> Task :mergeReleaseJniLibFolders
+> Task :processReleaseManifestForPackage
+> Task :checkReleaseDuplicateClasses
+> Task :mergeReleaseStartupProfile
+> Task :processReleaseResources
+> Task :mergeReleaseNativeLibs
+> Task :mergeReleaseArtProfile
+> Task :desugarReleaseFileDependencies
+> Task :compileReleaseJavaWithJavac
+> Task :generateReleaseLintVitalReportModel
+> Task :dexBuilderRelease
+> Task :stripReleaseDebugSymbols
+> Task :lintVitalAnalyzeRelease
+> Task :lintVitalReportRelease
+> Task :lintVitalRelease
+> Task :mergeReleaseGlobalSynthetics
+> Task :mergeReleaseShaders
+> Task :compileReleaseShaders NO-SOURCE
+> Task :generateReleaseAssets UP-TO-DATE
+> Task :mergeReleaseAssets
+> Task :extractReleaseVersionControlInfo
+> Task :processReleaseJavaRes NO-SOURCE
+> Task :compressReleaseAssets
+> Task :extractReleaseNativeSymbolTables
+> Task :optimizeReleaseResources
+> Task :mergeReleaseJavaResource
+> Task :collectReleaseDependencies
+> Task :sdkReleaseDependencyData
+> Task :writeReleaseAppMetadata
+> Task :writeReleaseSigningConfigVersions
+> Task :mergeExtDexRelease
+> Task :mergeDexRelease
+> Task :compileReleaseArtProfile
+> Task :mergeReleaseNativeDebugMetadata
+> Task :packageRelease
+> Task :createReleaseApkListingFileRedirect
+> Task :assembleRelease
+
+BUILD SUCCESSFUL in 51s
+46 actionable tasks: 46 executed
+Android package built successfully in 56.135 ms.
+  -- File: /home/runner/work/patchy-android/patchy-android/build/android-build//build/outputs/apk/release/android-build-release-unsigned.apk

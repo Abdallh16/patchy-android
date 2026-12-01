@@ -1,0 +1,4 @@
+configure_rc=0
+build_rc=0
+0
+-rw-r--r-- 1 runner runner 51117719 Dec  1 11:34 Patchy-x86_64.apk

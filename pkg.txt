@@ -1,0 +1,27 @@
+manifest template: /home/runner/Qt/6.8.3/android_x86_64/src/android/templates/AndroidManifest.xml
+14:    <application android:icon="@mipmap/ic_launcher"
+17:        android:label="Patchy"
+/home/runner/work/patchy-android/patchy-android/pkg/AndroidManifest.xml
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/SKILL.md
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/references/painting.md
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/references/patchy.d.ts
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/references/reference-art.md
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/references/scripting-guide.md
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/references/setup.md
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/references/workflow.md
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/brush-library.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/brush-swatches.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/edit-document.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/edit-shape.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/fur-strokes.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/painting.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/paths-masks.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/pixel-art.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/timed-brush.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/vector-art.js
+/home/runner/work/patchy-android/patchy-android/pkg/assets/ai/patchy-control/scripts/wet-paint.js
+/home/runner/work/patchy-android/patchy-android/pkg/res/mipmap-hdpi/ic_launcher.png
+/home/runner/work/patchy-android/patchy-android/pkg/res/mipmap-mdpi/ic_launcher.png
+/home/runner/work/patchy-android/patchy-android/pkg/res/mipmap-xhdpi/ic_launcher.png
+/home/runner/work/patchy-android/patchy-android/pkg/res/mipmap-xxhdpi/ic_launcher.png
+/home/runner/work/patchy-android/patchy-android/pkg/res/mipmap-xxxhdpi/ic_launcher.png
