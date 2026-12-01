@@ -109,6 +109,25 @@ class ToolChip : public QFrame {
   QLabel* detail_{};
 };
 
+class RoundButton : public QToolButton {
+ public:
+  RoundButton(QColor a, QColor b, QWidget* parent) : QToolButton(parent), a_(a), b_(b) {}
+ protected:
+  void paintEvent(QPaintEvent*) override {
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    QLinearGradient g(0, 0, width(), height());
+    if (isEnabled()) { g.setColorAt(0, a_); g.setColorAt(1, b_); } else { g.setColorAt(0, QColor(0x2A, 0x31, 0x42)); g.setColorAt(1, QColor(0x2A, 0x31, 0x42)); }
+    p.setPen(Qt::NoPen);
+    p.setBrush(g);
+    p.drawEllipse(rect().adjusted(1, 1, -1, -1));
+    const QSize is = iconSize();
+    icon().paint(&p, QRect((width() - is.width()) / 2, (height() - is.height()) / 2, is.width(), is.height()), Qt::AlignCenter, isEnabled() ? QIcon::Normal : QIcon::Disabled);
+  }
+ private:
+  QColor a_, b_;
+};
+
 class AgentDialog : public QDialog {
  public:
   explicit AgentDialog(QWidget* parent)
@@ -171,6 +190,7 @@ class AgentDialog : public QDialog {
         "QToolButton#hdrBtn:pressed{background:#2A3142;}"
         "QScrollArea{border:none;background:#0F1115;}"
         "QWidget#chatInner,QWidget#settingsInner,QWidget#emptyState{background:#0F1115;}"
+        "QWidget#chatRow{background:transparent;}"
         "QScrollBar:vertical{width:6px;background:transparent;}"
         "QScrollBar::handle:vertical{background:#2C3448;border-radius:3px;min-height:30px;}"
         "QScrollBar::add-line,QScrollBar::sub-line{height:0;}"
@@ -273,18 +293,18 @@ class AgentDialog : public QDialog {
     input_->setObjectName(QStringLiteral("inputEdit"));
     input_->setPlaceholderText(tr("Message the agent..."));
     input_->setFixedHeight(46);
-    input_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    input_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     connect(input_, &QPlainTextEdit::textChanged, this, [this] {
       const int h = int(input_->document()->size().height()) + 18;
       input_->setFixedHeight(qBound(46, h, 130));
     });
     row->addWidget(input_, 1);
-    send_ = new QToolButton(bar);
+    send_ = new RoundButton(QColor(0x5B, 0x8C, 0xFF), QColor(0x3A, 0x62, 0xF0), bar);
     send_->setObjectName(QStringLiteral("sendBtn"));
     send_->setIcon(glyph_icon(Glyph::Send, QColor(255, 255, 255)));
     send_->setIconSize(QSize(26, 26));
     send_->setFixedSize(46, 46);
-    stop_ = new QToolButton(bar);
+    stop_ = new RoundButton(QColor(0xC2, 0x41, 0x4F), QColor(0xC2, 0x41, 0x4F), bar);
     stop_->setObjectName(QStringLiteral("stopBtn"));
     stop_->setIcon(glyph_icon(Glyph::Stop, QColor(255, 255, 255)));
     stop_->setIconSize(QSize(26, 26));
@@ -435,6 +455,7 @@ class AgentDialog : public QDialog {
 
   QWidget* add_row(QWidget* content, Qt::Alignment align) {
     auto* row = new QWidget(inner_);
+    row->setObjectName(QStringLiteral("chatRow"));
     auto* h = new QHBoxLayout(row);
     h->setContentsMargins(0, 0, 0, 0);
     if (align & Qt::AlignRight) { h->addStretch(1); }
